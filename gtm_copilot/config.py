@@ -74,35 +74,28 @@ def sanitize_api_key(val: Optional[str]) -> str:
 def log_gemini_key_status(key: Optional[str] = None) -> None:
     """Log non-sensitive diagnostic info about GEMINI_API_KEY without exposing the key itself.
 
-    Logs whether the key is set, its length, and whether it starts with 'AIza'.
-    Warns clearly if it's empty or doesn't start with 'AIza'.
+    Logs whether the key is set and its character length.
+    Warns clearly if the key is empty.
     """
     resolved = key if key is not None else GEMINI_API_KEY
     is_set = bool(resolved)
     length = len(resolved) if resolved else 0
-    starts_with_aiza = resolved.startswith("AIza") if resolved else False
 
     if not is_set:
         logger.warning(
-            "GEMINI_API_KEY check on startup: NOT SET (length=0, starts_with_AIza=False). "
+            "GEMINI_API_KEY check on startup: NOT SET (length=0). "
             "Gemini API calls will fail. Please set GEMINI_API_KEY on the server."
-        )
-    elif not starts_with_aiza:
-        logger.warning(
-            "GEMINI_API_KEY check on startup: SET but UNEXPECTED FORMAT (length=%d, starts_with_AIza=False). "
-            "Google Gemini API keys typically begin with 'AIza'. Please verify GEMINI_API_KEY on the server.",
-            length,
         )
     else:
         logger.info(
-            "GEMINI_API_KEY check on startup: SET (length=%d, starts_with_AIza=True).",
+            "GEMINI_API_KEY check on startup: SET (length=%d).",
             length,
         )
 
 
 # LLM Provider Configuration (Google Gemini)
 GEMINI_API_KEY = sanitize_api_key(os.getenv("GEMINI_API_KEY"))
-DEFAULT_GEMINI_MODEL = (os.getenv("DEFAULT_GEMINI_MODEL") or "gemini-flash-lite-latest").strip().strip("'\"")
+DEFAULT_GEMINI_MODEL = (os.getenv("DEFAULT_GEMINI_MODEL") or "gemini-3.5-flash-lite").strip().strip("'\"")
 
 log_gemini_key_status(GEMINI_API_KEY)
 

@@ -223,29 +223,73 @@ def test_log_gemini_key_status(caplog):
         caplog.clear()
         log_gemini_key_status("")
         assert any("NOT SET" in rec.message for rec in caplog.records)
-        assert any("starts_with_AIza=False" in rec.message for rec in caplog.records)
+        assert any("length=0" in rec.message for rec in caplog.records)
 
-    # Case 2: Key does not start with AIza
-    with caplog.at_level(logging.WARNING):
+    # Case 2: Non-empty key without AIza prefix (no prefix warning)
+    with caplog.at_level(logging.INFO):
         caplog.clear()
-        fake_key = "some_random_key_12345"
-        log_gemini_key_status(fake_key)
-        assert any("UNEXPECTED FORMAT" in rec.message for rec in caplog.records)
-        assert any(f"length={len(fake_key)}" in rec.message for rec in caplog.records)
-        assert any("starts_with_AIza=False" in rec.message for rec in caplog.records)
+        custom_key = "some_random_key_12345"
+        log_gemini_key_status(custom_key)
+        assert any("SET (length=" in rec.message for rec in caplog.records)
+        assert any(f"length={len(custom_key)}" in rec.message for rec in caplog.records)
+        assert not any("AIza" in rec.message for rec in caplog.records)
+        assert not any(rec.levelno >= logging.WARNING for rec in caplog.records)
         # Verify the key itself is NEVER in the log records
         for rec in caplog.records:
-            assert fake_key not in rec.message
+            assert custom_key not in rec.message
 
-    # Case 3: Valid AIza key
+    # Case 3: Standard key format
     with caplog.at_level(logging.INFO):
         caplog.clear()
         valid_key = "AIzaSyD_ExampleSecretKey12345"
         log_gemini_key_status(valid_key)
         assert any("SET (length=" in rec.message for rec in caplog.records)
-        assert any("starts_with_AIza=True" in rec.message for rec in caplog.records)
+        assert any(f"length={len(valid_key)}" in rec.message for rec in caplog.records)
         # Verify the key itself is NEVER in the log records
         for rec in caplog.records:
             assert valid_key not in rec.message
+
+
+@pytest.mark.asyncio
+async def test_gemini_provider_joins_non_thought_parts_and_captures_thoughts_tokens():
+    def handle_request(request: httpx.Request) -> httpx.Response:
+        response_data = {
+            "modelVersion": "gemini-3.5-flash-lite",
+            "candidates": [
+                {
+                    "content": {
+                        "parts": [
+                            {"thought": True, "text": "Internal reasoning trace..."},
+                            {"text": '{"fit_score": 0.4, '},
+                            {"text": '"fit_label": "possible_fit"}'},
+                        ],
+                        "role": "model",
+                    },
+                    "finishReason": "STOP",
+                }
+            ],
+            "usageMetadata": {
+                "promptTokenCount": 1000,
+                "candidatesTokenCount": 50,
+                "thoughtsTokenCount": 450,
+                "totalTokenCount": 1500,
+            },
+        }
+        return httpx.Response(200, json=response_data)
+
+    mock_transport = httpx.MockTransport(handle_request)
+    mock_client = httpx.AsyncClient(transport=mock_transport)
+
+    provider = GeminiProvider(api_key="test-key", model="gemini-3.5-flash-lite", client=mock_client)
+    resp = await provider.complete(prompt="classify", max_output_tokens=4096, temperature=0.0)
+
+    assert resp == '{"fit_score": 0.4, "fit_label": "possible_fit"}'
+    assert resp.finish_reason == "STOP"
+    assert resp.model_version == "gemini-3.5-flash-lite"
+    assert resp.prompt_tokens == 1000
+    assert resp.thoughts_tokens == 450
+    # Billable completion_tokens includes thoughtsTokenCount (50 + 450)
+    assert resp.completion_tokens == 500
+    assert resp.total_tokens == 1500
 
 

@@ -14,8 +14,10 @@ class MockLLMProvider(LLMProvider):
 
     def __init__(self, response_text: str):
         self.response_text = response_text
+        self.last_kwargs: dict[str, Any] = {}
 
     async def complete(self, prompt: str, system: Optional[str] = None, **kwargs: Any) -> str:
+        self.last_kwargs = dict(kwargs)
         return self.response_text
 
 
@@ -274,4 +276,6 @@ async def test_fact_check_outreach_supported():
     assert isinstance(result, FactCheckedOutreach)
     assert result.overall_faithfulness_score == 1.0
     assert len(result.flagged_claims) == 0
+    assert mock_llm.last_kwargs.get("temperature") == 0.0
+    assert mock_llm.last_kwargs.get("max_output_tokens") == 4096
 

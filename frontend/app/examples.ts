@@ -5,6 +5,7 @@ import githubRaw from "../public/examples/github.json";
 export interface ExampleMetadata {
   generated_at: string;
   model: string;
+  modelVersion?: string | string[] | null;
   git_commit: string;
   faithfulness_score: number;
   company_name: string;

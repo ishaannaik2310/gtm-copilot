@@ -22,10 +22,12 @@ _PRICING: Dict[str, Tuple[float, float]] = {
     "gemini-1.5-flash": (0.075, 0.30),
     "gemini-1.5-flash-8b": (0.0375, 0.15),
     "gemini-1.5-pro": (1.25, 5.00),
-    # Gemini 3.x series (experimental/preview, estimated)
+    # Gemini 3.x series
+    "gemini-3.5-flash-lite": (0.075, 0.30),
+    "gemini-3.1-flash-lite": (0.075, 0.30),
     "gemini-3.5-flash": (0.15, 0.60),
     "gemini-3.6-flash": (0.15, 0.60),
-    # flash-lite-latest alias (maps to 2.0-flash-lite pricing)
+    # flash-lite-latest alias (maps to flash-lite pricing)
     "gemini-flash-lite-latest": (0.075, 0.30),
     "gemini-flash-lite": (0.075, 0.30),
 }
@@ -39,7 +41,7 @@ def calculate_gemini_cost(
     """Calculate the estimated USD cost for a single Gemini API call.
 
     Args:
-        model: Model identifier string (e.g. 'gemini-flash-lite-latest').
+        model: Model identifier string (e.g. 'gemini-3.5-flash-lite').
         prompt_tokens: Number of prompt/input tokens consumed.
         completion_tokens: Number of completion/output tokens generated.
 

@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "GTM Copilot — Account Intelligence & Grounded Outreach",
-  description: "Enterprise sales intelligence & verifiable cold outreach generator with deterministic claim auditing.",
+  description: "Enterprise sales intelligence & verifiable cold outreach generator with an LLM-based claim audit.",
 };
 
 export default function RootLayout({

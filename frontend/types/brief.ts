@@ -39,9 +39,11 @@ export interface AgentCallMetrics {
   latency_seconds: number;
   prompt_tokens: number | null;
   completion_tokens: number | null;
+  thoughts_tokens?: number | null;
   total_tokens: number | null;
   estimated_cost_usd: number | null;
   model: string | null;
+  model_version?: string | null;
 }
 
 export interface PipelineMetrics {
@@ -50,6 +52,7 @@ export interface PipelineMetrics {
   total_latency_seconds: number;
   total_prompt_tokens?: number;
   total_completion_tokens?: number;
+  total_thoughts_tokens?: number;
   total_tokens: number;
   total_estimated_cost_usd: number | null;
   call_count?: number;

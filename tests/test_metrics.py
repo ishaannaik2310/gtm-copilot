@@ -126,6 +126,16 @@ class TestCalculateGeminiCost:
         # result should be a float with at most 8 significant decimal places
         assert cost == round(cost, 8)
 
+    def test_versioned_flash_lite_pricing(self):
+        cost = calculate_gemini_cost("gemini-3.5-flash-lite", 1_000_000, 1_000_000)
+        assert cost is not None
+        assert abs(cost - (0.075 + 0.30)) < 1e-6
+
+        # Suffixed version must match flash-lite pricing, not flash pricing
+        suffixed_cost = calculate_gemini_cost("gemini-3.5-flash-lite-07-2026", 1_000_000, 1_000_000)
+        assert suffixed_cost is not None
+        assert abs(suffixed_cost - (0.075 + 0.30)) < 1e-6
+
 
 # ---------------------------------------------------------------------------
 # BaseAgent.call_llm — metrics recording
@@ -180,6 +190,31 @@ class TestBaseAgentCallLLM:
         assert m.model == "gemini-flash-lite-latest"
         assert m.estimated_cost_usd is not None
         assert m.estimated_cost_usd > 0
+
+    @pytest.mark.asyncio
+    async def test_call_llm_includes_thoughts_tokens_in_cost(self, mock_provider):
+        mock_provider.model = "gemini-3.5-flash-lite"
+        # Suppose 200 visible + 800 thoughts = 1000 billable completion tokens
+        llm_response = LLMResponse(
+            "result",
+            latency_seconds=1.1,
+            prompt_tokens=1_000_000,
+            completion_tokens=1_000_000,
+            total_tokens=2_000_000,
+            thoughts_tokens=800_000,
+            finish_reason="STOP",
+            model_version="gemini-3.5-flash-lite",
+        )
+        mock_provider.complete = AsyncMock(return_value=llm_response)
+
+        agent = ConcreteAgent(mock_provider)
+        result = await agent.call_llm(prompt="test")
+
+        assert getattr(result, "finish_reason", None) == "STOP"
+        m = agent._call_metrics[0]
+        assert m.thoughts_tokens == 800_000
+        assert m.model_version == "gemini-3.5-flash-lite"
+        assert abs(m.estimated_cost_usd - 0.375) < 1e-6
 
     @pytest.mark.asyncio
     async def test_call_llm_with_plain_str_response(self, mock_provider):

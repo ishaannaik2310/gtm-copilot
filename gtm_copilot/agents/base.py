@@ -61,7 +61,9 @@ class BaseAgent(ABC):
         latency = getattr(response, "latency_seconds", 0.0)
         prompt_tokens: Optional[int] = getattr(response, "prompt_tokens", None)
         completion_tokens: Optional[int] = getattr(response, "completion_tokens", None)
+        thoughts_tokens: Optional[int] = getattr(response, "thoughts_tokens", None)
         total_tokens: Optional[int] = getattr(response, "total_tokens", None)
+        model_version: Optional[str] = getattr(response, "model_version", None)
 
         # Use configured model name for pricing if not overridden
         resolved_model: Optional[str] = model or getattr(
@@ -79,13 +81,17 @@ class BaseAgent(ABC):
                 latency_seconds=latency,
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,
+                thoughts_tokens=thoughts_tokens,
                 total_tokens=total_tokens,
                 estimated_cost_usd=estimated_cost,
                 model=resolved_model,
+                model_version=model_version,
             )
         )
 
-        return str(response)
+        # Preserve LLMResponse (str subclass) so downstream helpers like extract_json
+        # retain finishReason diagnostics while remaining fully str-compatible.
+        return response if isinstance(response, LLMResponse) else str(response)
 
     def flush_metrics(self) -> List[AgentCallMetrics]:
         """Return and clear accumulated call metrics for this agent.

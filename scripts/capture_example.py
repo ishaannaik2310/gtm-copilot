@@ -93,6 +93,18 @@ async def capture_brief(company_name: str, url: str, slug: str) -> None:
     git_hash = get_git_commit_hash()
     timestamp = datetime.now(timezone.utc).isoformat()
 
+    # Extract resolved Gemini modelVersion response field(s) from agent call telemetry
+    model_versions = []
+    if brief_result.metrics and brief_result.metrics.agent_calls:
+        for call in brief_result.metrics.agent_calls:
+            if call.model_version and call.model_version not in model_versions:
+                model_versions.append(call.model_version)
+    resolved_model_version = (
+        model_versions[0]
+        if len(model_versions) == 1
+        else (model_versions if model_versions else None)
+    )
+
     # Raw dump
     raw_dict = brief_result.model_dump(mode="json")
 
@@ -100,6 +112,7 @@ async def capture_brief(company_name: str, url: str, slug: str) -> None:
         "_metadata": {
             "generated_at": timestamp,
             "model": DEFAULT_GEMINI_MODEL,
+            "modelVersion": resolved_model_version,
             "git_commit": git_hash,
             "faithfulness_score": brief_result.overall_faithfulness_score,
             "company_name": company_name,
@@ -115,12 +128,15 @@ async def capture_brief(company_name: str, url: str, slug: str) -> None:
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 
+    icp = brief_result.brief.icp_classification
     logger.info("Saved raw real pipeline output to %s", output_file)
     print(f"\nSUCCESS: Captured real pipeline output for {company_name}")
     print(f"File: {output_file}")
     print(f"Model: {DEFAULT_GEMINI_MODEL}")
+    print(f"modelVersion: {resolved_model_version}")
     print(f"Commit: {git_hash}")
     print(f"Generated at: {timestamp}")
+    print(f"ICP fit_label: {icp.fit_label} (fit_score: {icp.fit_score})")
     print(f"Faithfulness score: {brief_result.overall_faithfulness_score * 100:.1f}%\n")
 
 

@@ -22,12 +22,18 @@ class LLMResponse(str):
         prompt_tokens: Optional[int] = None,
         completion_tokens: Optional[int] = None,
         total_tokens: Optional[int] = None,
+        thoughts_tokens: Optional[int] = None,
+        finish_reason: Optional[str] = None,
+        model_version: Optional[str] = None,
     ) -> "LLMResponse":
         instance = super().__new__(cls, text)
         object.__setattr__(instance, "latency_seconds", latency_seconds)
         object.__setattr__(instance, "prompt_tokens", prompt_tokens)
         object.__setattr__(instance, "completion_tokens", completion_tokens)
         object.__setattr__(instance, "total_tokens", total_tokens)
+        object.__setattr__(instance, "thoughts_tokens", thoughts_tokens)
+        object.__setattr__(instance, "finish_reason", finish_reason)
+        object.__setattr__(instance, "model_version", model_version)
         return instance
 
     def __repr__(self) -> str:  # pragma: no cover

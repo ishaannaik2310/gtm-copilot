@@ -233,6 +233,8 @@ Return ONLY valid JSON matching this schema:
             llm_response = await self.call_llm(
                 prompt=prompt,
                 system=SYSTEM_PROMPT,
+                temperature=0.0,
+                max_output_tokens=4096,
             )
             parsed_data = extract_json(llm_response)
 

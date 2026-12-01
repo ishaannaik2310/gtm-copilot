@@ -142,12 +142,35 @@ class GeminiProvider(LLMProvider):
             candidates = data.get("candidates", [])
             if not candidates:
                 raise ValueError(f"No candidates returned by Gemini API: {data}")
-            text = candidates[0]["content"]["parts"][0]["text"]
+            candidate = candidates[0]
+            parts = candidate["content"]["parts"]
+            non_thought_texts = [p["text"] for p in parts if not p.get("thought") and "text" in p]
+            if non_thought_texts:
+                text = "".join(non_thought_texts)
+            else:
+                all_texts = [p["text"] for p in parts if "text" in p]
+                if not all_texts:
+                    raise KeyError("text")
+                text = "".join(all_texts)
+
+            finish_reason: Optional[str] = candidate.get("finishReason")
+            model_version: Optional[str] = data.get("modelVersion")
 
             # Extract token usage from Gemini usageMetadata (top-level field)
+            # Include thoughtsTokenCount in completion_tokens so cost/token telemetry
+            # accurately accounts for reasoning tokens billed at output rate.
             usage = data.get("usageMetadata", {})
             prompt_tokens: Optional[int] = usage.get("promptTokenCount")
-            completion_tokens: Optional[int] = usage.get("candidatesTokenCount")
+            candidates_tokens: Optional[int] = usage.get("candidatesTokenCount")
+            thoughts_tokens: Optional[int] = usage.get("thoughtsTokenCount")
+
+            if candidates_tokens is not None:
+                completion_tokens: Optional[int] = candidates_tokens + (thoughts_tokens or 0)
+            elif thoughts_tokens is not None:
+                completion_tokens = thoughts_tokens
+            else:
+                completion_tokens = None
+
             total_tokens: Optional[int] = usage.get("totalTokenCount")
 
             return LLMResponse(
@@ -156,6 +179,9 @@ class GeminiProvider(LLMProvider):
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,
                 total_tokens=total_tokens,
+                thoughts_tokens=thoughts_tokens,
+                finish_reason=finish_reason,
+                model_version=model_version,
             )
         except (KeyError, IndexError) as e:
             raise ValueError(f"Unexpected response format from Gemini API: {data}") from e

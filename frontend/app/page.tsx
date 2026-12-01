@@ -105,7 +105,7 @@ const STAGES: StageInfo[] = [
   { step: "01", agent: "ResearchAgent", desc: "Web scraping & context retrieval" },
   { step: "02", agent: "ICPClassifier", desc: "ICP qualification scoring" },
   { step: "03", agent: "SynthesisAgent", desc: "Brief compilation & grounding" },
-  { step: "04", agent: "FactCheckAgent", desc: "Deterministic claim verification" },
+  { step: "04", agent: "FactCheckAgent", desc: "LLM-based claim audit" },
 ];
 
 /* ============================================================

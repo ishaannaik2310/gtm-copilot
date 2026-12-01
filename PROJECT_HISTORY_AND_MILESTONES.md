@@ -1,7 +1,7 @@
 # GTM Ops Copilot: Comprehensive Project History, Architecture & Milestone Report
 
 > **"AI that shows its work."**  
-> An autonomous B2B sales intelligence and grounded outreach platform with deterministic claim verification, hybrid retrieval, and full pipeline telemetry.
+> An autonomous B2B sales intelligence and grounded outreach platform with an LLM-based claim audit, hybrid retrieval, and full pipeline telemetry.
 
 ---
 
@@ -121,7 +121,7 @@ The knowledge retrieval layer combines lexical precision with semantic understan
 | `803b04a` | Phase 2 | **Typing Compatibility**: Fixed Python 3.10 compatibility issues with typing imports. |
 | `fceb31c` | Phase 3 | **Full Agent Swarm & Orchestrator**: Implemented `ICPClassifierAgent`, `SynthesisAgent`, and `FactCheckAgent` with the central pipeline orchestrator. |
 | `d22a5a2` | Phase 3 | **FastAPI Backend**: Built REST API endpoints (`/api/health`, `/api/brief`, `/api/outreach`) with lifespan management. |
-| `0ec9933` | Phase 4 | **Outreach Claim Auditing**: Extended deterministic claim verification to cold emails and follow-up sequences. |
+| `0ec9933` | Phase 4 | **Outreach Claim Auditing**: Extended LLM-based claim audit to cold emails and follow-up sequences. |
 | `929fa2a` | Phase 4 | **Vercel Frontend MVP**: First Next.js client interface with intelligence and outreach tabs. |
 | `e22687b` | Phase 4 | **Claim Sanitization**: Filtered conversational greetings ("Hi Alex"), sign-offs ("Best,"), and metadata from the fact-checker to avoid false negatives. |
 | `8d7eb82` | Phase 4 | **Documentation**: Initial comprehensive README with quickstart guides. |
@@ -154,7 +154,7 @@ The knowledge retrieval layer combines lexical precision with semantic understan
 ### 3. Metric Exaggeration in Cold Outreach
 - **Symptom**: A sales email claimed reps lose *"hours of manual research each week."*
 - **Audit Result**: The fact-checker flagged the claim.
-- **Root Cause**: The source context stated that reps lose *"45 minutes per account"*, not *"hours"*. The model had exaggerated the metric to make the copy more persuasive. A human proofreader would almost certainly have skimmed past this; the deterministic auditor caught it immediately.
+- **Root Cause**: The source context stated that reps lose *"45 minutes per account"*, not *"hours"*. The model had exaggerated the metric to make the copy more persuasive. A human proofreader would almost certainly have skimmed past this; the LLM-based claim audit caught it immediately.
 
 ### 4. Render 512MB RAM Bottleneck & Cold Start Timeout
 - **Symptom**: On Render's free tier, the backend threw HTTP 502 Bad Gateway errors.

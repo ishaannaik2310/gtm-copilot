@@ -89,6 +89,7 @@ class AccountBriefOrchestrator:
         total_latency = sum(c.latency_seconds for c in all_calls)
         total_prompt = sum(c.prompt_tokens or 0 for c in all_calls)
         total_completion = sum(c.completion_tokens or 0 for c in all_calls)
+        total_thoughts = sum(c.thoughts_tokens or 0 for c in all_calls)
         total_tok = sum(c.total_tokens or 0 for c in all_calls)
 
         # Total cost is None if any individual call has no pricing data
@@ -103,6 +104,7 @@ class AccountBriefOrchestrator:
             total_latency_seconds=round(total_latency, 4),
             total_prompt_tokens=total_prompt,
             total_completion_tokens=total_completion,
+            total_thoughts_tokens=total_thoughts,
             total_tokens=total_tok,
             total_estimated_cost_usd=total_cost,
             call_count=len(all_calls),

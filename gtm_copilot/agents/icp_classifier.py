@@ -11,6 +11,26 @@ from gtm_copilot.retrieval.reranker import Reranker
 
 logger = logging.getLogger(__name__)
 
+# Fixed documented thresholds mapping numeric ICP fit_score [0.0, 1.0] to discrete fit_label:
+#   - fit_score >= 0.70 -> "strong_fit"
+#   - fit_score >= 0.40 -> "possible_fit"
+#   - fit_score <  0.40 -> "poor_fit"
+#   - fit_score is None -> "unknown" (reserved for classification failures)
+ICP_STRONG_FIT_THRESHOLD = 0.70
+ICP_POSSIBLE_FIT_THRESHOLD = 0.40
+
+
+def derive_fit_label(fit_score: Optional[float]) -> str:
+    """Derive discrete ICP fit_label deterministically from numeric fit_score."""
+    if fit_score is None:
+        return "unknown"
+    if fit_score >= ICP_STRONG_FIT_THRESHOLD:
+        return "strong_fit"
+    if fit_score >= ICP_POSSIBLE_FIT_THRESHOLD:
+        return "possible_fit"
+    return "poor_fit"
+
+
 SYSTEM_PROMPT = (
     "You are an expert B2B ICP Qualification and Lead Scoring Analyst. "
     "Your task is to evaluate target company signals against internal Ideal Customer Profile (ICP) "
@@ -140,15 +160,16 @@ class ICPClassifierAgent(BaseAgent):
             # 2. Build prompt
             prompt = self.build_prompt(input, criteria_chunks)
 
-            # 3. Query LLM
-            llm_response = await self.call_llm(prompt=prompt, system=SYSTEM_PROMPT)
+            # 3. Query LLM (temperature=0 for repeatability, 4096 max_output_tokens for thinking headroom)
+            llm_response = await self.call_llm(
+                prompt=prompt,
+                system=SYSTEM_PROMPT,
+                temperature=0.0,
+                max_output_tokens=4096,
+            )
 
             # 4. Parse JSON
             data = extract_json(llm_response)
-
-            fit_label = data.get("fit_label", "possible_fit")
-            if fit_label not in ("strong_fit", "possible_fit", "poor_fit", "unknown"):
-                fit_label = "possible_fit"
 
             raw_score = data.get("fit_score")
             fit_score: Optional[float] = None
@@ -157,6 +178,10 @@ class ICPClassifierAgent(BaseAgent):
                     fit_score = max(0.0, min(1.0, float(raw_score)))
                 except (ValueError, TypeError):
                     fit_score = None
+
+            # Always derive fit_label from numeric fit_score via fixed thresholds;
+            # 'unknown' is reserved only when fit_score could not be produced (failure).
+            fit_label = derive_fit_label(fit_score)
 
             rationale = str(data.get("rationale") or "ICP evaluation completed.")
             matched = [str(x) for x in data.get("matched_criteria", []) if isinstance(x, (str, int, float))]

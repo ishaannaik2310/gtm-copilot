@@ -12,10 +12,18 @@ class AgentCallMetrics(BaseModel):
     agent_name: str = Field(..., description="Name of the agent that made the call.")
     latency_seconds: float = Field(..., description="Wall-clock time in seconds for the LLM API call.")
     prompt_tokens: Optional[int] = Field(default=None, description="Number of prompt/input tokens consumed.")
-    completion_tokens: Optional[int] = Field(default=None, description="Number of completion/output tokens generated.")
-    total_tokens: Optional[int] = Field(default=None, description="Total tokens consumed (prompt + completion).")
+    completion_tokens: Optional[int] = Field(
+        default=None,
+        description="Number of completion/output tokens generated (includes thoughts_tokens when present).",
+    )
+    thoughts_tokens: Optional[int] = Field(
+        default=None,
+        description="Number of reasoning/thoughts tokens consumed (included in completion_tokens).",
+    )
+    total_tokens: Optional[int] = Field(default=None, description="Total tokens consumed (prompt + completion + thoughts).")
     estimated_cost_usd: Optional[float] = Field(default=None, description="Estimated USD cost for this call.")
     model: Optional[str] = Field(default=None, description="Model identifier used for this call.")
+    model_version: Optional[str] = Field(default=None, description="Resolved modelVersion returned by Gemini API.")
 
 
 class PipelineMetrics(BaseModel):
@@ -35,6 +43,7 @@ class PipelineMetrics(BaseModel):
     )
     total_prompt_tokens: int = Field(default=0, description="Total prompt tokens across all calls.")
     total_completion_tokens: int = Field(default=0, description="Total completion tokens across all calls.")
+    total_thoughts_tokens: int = Field(default=0, description="Total reasoning/thoughts tokens across all calls.")
     total_tokens: int = Field(default=0, description="Total tokens across all calls.")
     total_estimated_cost_usd: Optional[float] = Field(
         default=None,

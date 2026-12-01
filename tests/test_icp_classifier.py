@@ -4,7 +4,7 @@ import json
 from typing import Any, Optional
 import pytest
 
-from gtm_copilot.agents.icp_classifier import ICPClassifierAgent
+from gtm_copilot.agents.icp_classifier import ICPClassifierAgent, derive_fit_label
 from gtm_copilot.llm.base import LLMProvider
 from gtm_copilot.models import Chunk, ICPClassification, ResearchOutput
 
@@ -16,10 +16,12 @@ class MockLLMProvider(LLMProvider):
         self.response_text = response_text
         self.last_prompt: Optional[str] = None
         self.last_system: Optional[str] = None
+        self.last_kwargs: dict[str, Any] = {}
 
     async def complete(self, prompt: str, system: Optional[str] = None, **kwargs: Any) -> str:
         self.last_prompt = prompt
         self.last_system = system
+        self.last_kwargs = dict(kwargs)
         return self.response_text
 
 
@@ -122,6 +124,36 @@ async def test_icp_classifier_malformed_json_fallback(sample_research_output):
     assert "ICP classification failed" in result.rationale
 
 
+def test_derive_fit_label_thresholds():
+    assert derive_fit_label(1.0) == "strong_fit"
+    assert derive_fit_label(0.70) == "strong_fit"
+    assert derive_fit_label(0.69) == "possible_fit"
+    assert derive_fit_label(0.40) == "possible_fit"
+    assert derive_fit_label(0.39) == "poor_fit"
+    assert derive_fit_label(0.0) == "poor_fit"
+    assert derive_fit_label(None) == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_icp_classifier_derives_label_from_score_and_passes_params(sample_research_output):
+    # Even if LLM says "poor_fit" alongside fit_score=0.40, fixed thresholds yield "possible_fit"
+    llm_payload = {
+        "fit_score": 0.40,
+        "fit_label": "poor_fit",
+        "rationale": "Mixed fit signals.",
+        "matched_criteria": ["Vertical"],
+        "mismatched_criteria": ["Stage"],
+    }
+    mock_llm = MockLLMProvider(response_text=json.dumps(llm_payload))
+    agent = ICPClassifierAgent(llm_provider=mock_llm)
+
+    result = await agent.run(sample_research_output)
+    assert result.fit_score == 0.40
+    assert result.fit_label == "possible_fit"
+    assert mock_llm.last_kwargs.get("temperature") == 0.0
+    assert mock_llm.last_kwargs.get("max_output_tokens") == 4096
+
+
 @pytest.mark.asyncio
 async def test_icp_classifier_llm_exception_fallback(sample_research_output):
     mock_llm = MockFailingLLMProvider()
@@ -132,3 +164,33 @@ async def test_icp_classifier_llm_exception_fallback(sample_research_output):
     assert result.fit_label == "unknown"
     assert result.fit_score is None
     assert "ICP classification failed" in result.rationale
+
+
+def test_derive_fit_label_thresholds():
+    assert derive_fit_label(1.0) == "strong_fit"
+    assert derive_fit_label(0.70) == "strong_fit"
+    assert derive_fit_label(0.69) == "possible_fit"
+    assert derive_fit_label(0.40) == "possible_fit"
+    assert derive_fit_label(0.39) == "poor_fit"
+    assert derive_fit_label(0.0) == "poor_fit"
+    assert derive_fit_label(None) == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_icp_classifier_derives_label_from_score_and_passes_params(sample_research_output):
+    # Even if LLM says "poor_fit" alongside fit_score=0.40, fixed thresholds yield "possible_fit"
+    llm_payload = {
+        "fit_score": 0.40,
+        "fit_label": "poor_fit",
+        "rationale": "Mixed fit signals.",
+        "matched_criteria": ["Vertical"],
+        "mismatched_criteria": ["Stage"],
+    }
+    mock_llm = MockLLMProvider(response_text=json.dumps(llm_payload))
+    agent = ICPClassifierAgent(llm_provider=mock_llm)
+
+    result = await agent.run(sample_research_output)
+    assert result.fit_score == 0.40
+    assert result.fit_label == "possible_fit"
+    assert mock_llm.last_kwargs.get("temperature") == 0.0
+    assert mock_llm.last_kwargs.get("max_output_tokens") == 4096

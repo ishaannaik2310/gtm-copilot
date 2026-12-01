@@ -1,41 +1,47 @@
 {
   "_metadata": {
-    "generated_at": "2026-11-24T13:04:46.128564+00:00",
-    "model": "gemini-flash-lite-latest",
-    "git_commit": "2a9686335881ad8394bc275dd64a4ce247b3adc4",
-    "faithfulness_score": 1.0,
+    "generated_at": "2026-12-01T16:20:52.974270+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "git_commit": "6afc5b5cab7afce15fb28922eba862cd1793358c",
+    "faithfulness_score": 0.9,
     "company_name": "Notion",
     "url": "https://www.notion.so"
   },
   "brief": {
-    "company_name": "Notion",
-    "industry": "Enterprise Software / Productivity & AI Knowledge Management",
+    "company_name": "Notion Labs, Inc.",
+    "industry": "Enterprise Software / Knowledge Management / AI Productivity",
     "icp_classification": {
-      "fit_score": null,
-      "fit_label": "unknown",
-      "rationale": "ICP classification failed: Failed to extract valid JSON dictionary from LLM output:\n```json\n{\n  \"fit_score\": 0.40,\n  \"fit_label\": \"poor_fit\",\n  \"rationale\": \"While Notion operates in the targeted...",
-      "matched_criteria": [],
-      "mismatched_criteria": []
+      "fit_score": 0.5,
+      "fit_label": "possible_fit",
+      "rationale": "Notion Labs aligns well with the target industry (Enterprise Software / B2B SaaS) and exhibits modern technology usage. However, specific company stage, employee count ($100-1,000$), ARR ($10M-$100M), and specific tech stack signals (such as modern data stack, Kubernetes, AWS/GCP, Salesforce/HubSpot) are either not specified or only partially aligned based on the provided research signals.",
+      "matched_criteria": [
+        "Industry / Vertical: Enterprise Software / B2B SaaS"
+      ],
+      "mismatched_criteria": [
+        "Company Size / Stage: Exact headcount, ARR, and funding stage (Series B-D) not specified in the signals",
+        "Technology Stack: Explicit signals for modern data stack, Kubernetes, or specific CRM/cloud environments are not fully aligned with the playbook requirements"
+      ]
     },
-    "executive_summary": "Notion is an enterprise software provider operating at scale, offering a shared workspace, AI capabilities, and Model Context Protocol (MCP) integrations to unify company data across platforms like Slack, Jira, Zendesk, Salesforce, and Ramp. They serve a wide range of customers from small businesses to large enterprises and recent product releases highlight their push into advanced workflow capabilities like agent-built forms. While operating outside our primary ICP fit, their enterprise scale and data integration complexity present clear operational and competitive positioning opportunities.",
+    "executive_summary": "Notion Labs, Inc. is a prominent global player in the enterprise software and knowledge management space, delivering powerful productivity tools including Notion, Notion AI, and Notion MCP. While they operate as an innovative vendor in the AI productivity market, they are classified as a possible fit due to missing explicit metrics on headcount and ARR. Nevertheless, their heavy deployment of modern communication, CRM, and developer tooling creates a compelling landscape for introducing automated sales intelligence and account briefing workflows.",
     "key_products_or_services": [
-      "Notion (Shared brain / Company OS for teams and agents)",
+      "Notion",
       "Notion AI",
-      "Notion MCP (Model Context Protocol)"
+      "Notion MCP"
     ],
     "likely_pain_points": [
-      "Managing massive context fragmentation and siloed data integration sprawl across disparate enterprise systems like Slack, Jira, Zendesk, Salesforce, and Ramp.",
-      "Scaling knowledge management efficiently as enterprise customer bases grow and demand deeper automated agent and workflow capabilities.",
-      "Maintaining high accuracy and preventing hallucinations when deploying internal and customer-facing generative AI capabilities across vast volumes of unstructured enterprise data."
+      "Managing high volumes of multi-channel customer and prospect data across disparate tools like Slack, Jira, Zendesk, and Salesforce without centralized context synthesis.",
+      "Scaling enterprise sales and GTM motions globally while ensuring reps maintain deep, accurate context on complex technical buyers across multiple languages.",
+      "Bridging the gap between rapid product feature deployment (such as agentic form-building capabilities) and efficient internal go-to-market enablement."
     ],
     "suggested_talk_tracks": [
-      "As you scale your enterprise knowledge management and AI agent capabilities, your teams spend countless hours manually gathering context across Slack, Jira, and Salesforce. Our solution automates 45 minutes of manual context gathering into a 2-minute actionable brief, accelerating your sales and GTM motions.",
-      "When deploying AI-driven tools at enterprise scale, context-matching is critical. Our platform dynamically maps complex prospect data and technical telemetry with internal playbooks and verified source documents to ensure zero LLM hallucinations."
+      "Accelerating GTM Insights: Automatically compile structured account dossiers from company website content and internal playbook guidelines, reducing pre-call research time from 45 minutes to 3 minutes.",
+      "Context-Aware Sales Plays: Dynamically match prospect pain points with your internal playbook battlecards and talk tracks to drive higher conversion rates on first meetings.",
+      "Fact-Checked Verification: Ensure every generated insight is audited against retrieved web sources or internal playbooks, eliminating hallucinations and providing transparent verification labels for technical buyers."
     ],
     "objection_handling_notes": [
-      "Objection: 'Our reps already use LinkedIn Sales Navigator and manual Google searches.' -> Response: 'Sales Navigator is great for finding individual names, but it doesn't analyze the company's annual reports, earnings calls, or map their technical pain points directly to your value props. Our tool automates 45 minutes of manual context gathering into a 2-minute actionable brief with verifiable citations.'",
-      "Objection: 'We are concerned about feeding proprietary customer data to external AI models.' -> Response: 'We operate on an enterprise-grade architecture with zero data retention for model training, end-to-end encryption in transit and at rest, and strict tenant isolation.'",
-      "Objection: 'AI tools often hallucinate facts that embarrass reps on calls.' -> Response: 'Our pipeline uses a deterministic fact-checking verification step that strictly cross-references every factual assertion against indexed source documents before generating the final brief.'"
+      "Objection: 'Our reps already use LinkedIn Sales Navigator and manual Google searches.' -> Response: 'Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain points directly to your playbook value props. Our tool condenses 45 minutes of manual context gathering into an actionable brief with source citations.'",
+      "Objection: 'AI tools often hallucinate facts that embarrass reps on calls.' -> Response: 'Our pipeline uses an LLM-based claim audit step that cross-references every factual assertion against indexed source documents before scoring overall faithfulness and flagging unsupported claims.'"
     ],
     "source_urls": [
       "https://www.notion.so"
@@ -43,153 +49,179 @@
   },
   "fact_checks": [
     {
-      "claim": "Notion is an enterprise software provider operating at scale, offering a shared workspace, AI capabilities, and Model Context Protocol (MCP) integrations to unify company data across platforms like Slack, Jira, Zendesk, Salesforce, and Ramp.",
+      "claim": "Notion Labs, Inc.",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Automated verification skipped due to LLM error.",
-      "confidence": 0.5
+      "supporting_evidence": "\u00a9 2026 Notion Labs, Inc.",
+      "confidence": 1.0
     },
     {
-      "claim": "They serve a wide range of customers from small businesses to large enterprises and recent product releases highlight their push into advanced workflow capabilities like agent-built forms.",
-      "status": "directly_supported",
+      "claim": "is a prominent global player in the enterprise software and knowledge management space, delivering powerful productivity tools including Notion, Notion AI, and Notion MCP.",
+      "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Automated verification skipped due to LLM error.",
-      "confidence": 0.5
+      "supporting_evidence": "Source text mentions 'Notion is where your company\u2019s knowledge and context lives', 'Notion AI', and 'With Notion MCP, you decide what agents can and can\u2019t do'. Characterizing them as a global player/productivity tool vendor is a logical extension of offering Notion, Notion AI, and Notion MCP.",
+      "confidence": 0.85
     },
     {
-      "claim": "While operating outside our primary ICP fit, their enterprise scale and data integration complexity present clear operational and competitive positioning opportunities.",
-      "status": "directly_supported",
-      "supported": true,
-      "supporting_evidence": "Automated verification skipped due to LLM error.",
-      "confidence": 0.5
+      "claim": "While they operate as an innovative vendor in the AI productivity market, they are classified as a possible fit due to missing explicit metrics on headcount and ARR.",
+      "status": "unsupported",
+      "supported": false,
+      "supporting_evidence": "The source text contains no information classifying Notion Labs as a 'possible fit' or discussing missing metrics regarding their headcount and ARR in relation to an ICP.",
+      "confidence": 1.0
     },
     {
-      "claim": "Notion offers or provides: Notion (Shared brain / Company OS for teams and agents)",
-      "status": "directly_supported",
+      "claim": "Nevertheless, their heavy deployment of modern communication, CRM, and developer tooling creates a compelling landscape for introducing automated sales intelligence and account briefing workflows.",
+      "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Automated verification skipped due to LLM error.",
-      "confidence": 0.5
+      "supporting_evidence": "Source text lists tools like Slack, Jira, Zendesk, Salesforce, Ramp, etc., used by Notion teams. Recommending sales intelligence/briefing workflows is a generalized sales pitch assumption built on top of these tools.",
+      "confidence": 0.7
     },
     {
-      "claim": "Notion offers or provides: Notion AI",
+      "claim": "Notion Labs, Inc. offers or provides: Notion",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Automated verification skipped due to LLM error.",
-      "confidence": 0.5
+      "supporting_evidence": "Title: A shared brain for your team and agents | Notion; 'Notion turns your team\u2019s knowledge into the context your AI is missing.'",
+      "confidence": 1.0
     },
     {
-      "claim": "Notion offers or provides: Notion MCP (Model Context Protocol)",
+      "claim": "Notion Labs, Inc. offers or provides: Notion AI",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Automated verification skipped due to LLM error.",
-      "confidence": 0.5
+      "supporting_evidence": "Product Features What's New Notion AI",
+      "confidence": 1.0
     },
     {
-      "claim": "Pain point or challenge: Managing massive context fragmentation and siloed data integration sprawl across disparate enterprise systems like Slack, Jira, Zendesk, Salesforce, and Ramp.",
+      "claim": "Notion Labs, Inc. offers or provides: Notion MCP",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Automated verification skipped due to LLM error.",
-      "confidence": 0.5
+      "supporting_evidence": "With Notion MCP, you decide what agents can and can\u2019t do.",
+      "confidence": 1.0
     },
     {
-      "claim": "Pain point or challenge: Scaling knowledge management efficiently as enterprise customer bases grow and demand deeper automated agent and workflow capabilities.",
+      "claim": "Pain point or challenge: Managing high volumes of multi-channel customer and prospect data across disparate tools like Slack, Jira, Zendesk, and Salesforce without centralized context synthesis.",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Automated verification skipped due to LLM error.",
-      "confidence": 0.5
+      "supporting_evidence": "Source text lists: 'Slack 23,802 messages Jira 1,100 issues Zendesk 5,622 tickets Salesforce 942 deals Ramp 11,032 transactions' and states 'Bring all your context together With docs, projects, meetings, and tools together... Notion turns your team\u2019s knowledge into the context your AI is missing.'",
+      "confidence": 0.95
     },
     {
-      "claim": "Pain point or challenge: Maintaining high accuracy and preventing hallucinations when deploying internal and customer-facing generative AI capabilities across vast volumes of unstructured enterprise data.",
-      "status": "directly_supported",
+      "claim": "Pain point or challenge: Scaling enterprise sales and GTM motions globally while ensuring reps maintain deep, accurate context on complex technical buyers across multiple languages.",
+      "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Automated verification skipped due to LLM error.",
-      "confidence": 0.5
+      "supporting_evidence": "Source text shows multiple language options (English, Bahasa Indonesia, French, Japanese, Chinese, etc.) and lists teamspaces like 'GTM OS', 'Sales', 'Customer Support'. However, specific phrasing about 'scaling enterprise sales... while ensuring reps maintain deep, accurate context' borrows sales playbook language applied to the source text.",
+      "confidence": 0.75
+    },
+    {
+      "claim": "Pain point or challenge: Bridging the gap between rapid product feature deployment (such as agentic form-building capabilities) and efficient internal go-to-market enablement.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Source text mentions 'New: Agent can build forms.' and lists enablement assistants, release notes, etc. Connecting this to internal GTM enablement is a reasonable inference.",
+      "confidence": 0.8
     }
   ],
-  "overall_faithfulness_score": 1.0,
-  "flagged_claims": [],
+  "overall_faithfulness_score": 0.9,
+  "flagged_claims": [
+    "While they operate as an innovative vendor in the AI productivity market, they are classified as a possible fit due to missing explicit metrics on headcount and ARR."
+  ],
   "metrics": {
     "agent_calls": [
       {
         "agent_name": "ResearchAgent",
-        "latency_seconds": 46.66098609999972,
-        "prompt_tokens": 2073,
-        "completion_tokens": 230,
-        "total_tokens": 2303,
-        "estimated_cost_usd": 0.00022447,
-        "model": "gemini-flash-lite-latest"
+        "latency_seconds": 1.6303384999991977,
+        "prompt_tokens": 2036,
+        "completion_tokens": 195,
+        "thoughts_tokens": null,
+        "total_tokens": 2231,
+        "estimated_cost_usd": 0.0002112,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "icp_classifier_agent",
-        "latency_seconds": 2.7552766000007978,
-        "prompt_tokens": 1139,
-        "completion_tokens": 271,
-        "total_tokens": 1410,
-        "estimated_cost_usd": 0.00016673,
-        "model": "gemini-flash-lite-latest"
+        "latency_seconds": 1.6978924000013649,
+        "prompt_tokens": 1064,
+        "completion_tokens": 230,
+        "thoughts_tokens": null,
+        "total_tokens": 1294,
+        "estimated_cost_usd": 0.0001488,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "synthesis_agent",
-        "latency_seconds": 8.76532380000026,
-        "prompt_tokens": 1556,
-        "completion_tokens": 630,
-        "total_tokens": 2186,
-        "estimated_cost_usd": 0.0003057,
-        "model": "gemini-flash-lite-latest"
+        "latency_seconds": 4.032171900000321,
+        "prompt_tokens": 1582,
+        "completion_tokens": 560,
+        "thoughts_tokens": null,
+        "total_tokens": 2142,
+        "estimated_cost_usd": 0.00028665,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 39.33988710000085,
-        "prompt_tokens": 3093,
-        "completion_tokens": 1053,
-        "total_tokens": 4146,
-        "estimated_cost_usd": 0.00054787,
-        "model": "gemini-flash-lite-latest"
+        "latency_seconds": 8.346145599998636,
+        "prompt_tokens": 3021,
+        "completion_tokens": 1094,
+        "thoughts_tokens": null,
+        "total_tokens": 4115,
+        "estimated_cost_usd": 0.00055477,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
       }
     ],
     "per_agent_breakdown": [
       {
         "agent_name": "ResearchAgent",
-        "latency_seconds": 46.66098609999972,
-        "prompt_tokens": 2073,
-        "completion_tokens": 230,
-        "total_tokens": 2303,
-        "estimated_cost_usd": 0.00022447,
-        "model": "gemini-flash-lite-latest"
+        "latency_seconds": 1.6303384999991977,
+        "prompt_tokens": 2036,
+        "completion_tokens": 195,
+        "thoughts_tokens": null,
+        "total_tokens": 2231,
+        "estimated_cost_usd": 0.0002112,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "icp_classifier_agent",
-        "latency_seconds": 2.7552766000007978,
-        "prompt_tokens": 1139,
-        "completion_tokens": 271,
-        "total_tokens": 1410,
-        "estimated_cost_usd": 0.00016673,
-        "model": "gemini-flash-lite-latest"
+        "latency_seconds": 1.6978924000013649,
+        "prompt_tokens": 1064,
+        "completion_tokens": 230,
+        "thoughts_tokens": null,
+        "total_tokens": 1294,
+        "estimated_cost_usd": 0.0001488,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "synthesis_agent",
-        "latency_seconds": 8.76532380000026,
-        "prompt_tokens": 1556,
-        "completion_tokens": 630,
-        "total_tokens": 2186,
-        "estimated_cost_usd": 0.0003057,
-        "model": "gemini-flash-lite-latest"
+        "latency_seconds": 4.032171900000321,
+        "prompt_tokens": 1582,
+        "completion_tokens": 560,
+        "thoughts_tokens": null,
+        "total_tokens": 2142,
+        "estimated_cost_usd": 0.00028665,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 39.33988710000085,
-        "prompt_tokens": 3093,
-        "completion_tokens": 1053,
-        "total_tokens": 4146,
-        "estimated_cost_usd": 0.00054787,
-        "model": "gemini-flash-lite-latest"
+        "latency_seconds": 8.346145599998636,
+        "prompt_tokens": 3021,
+        "completion_tokens": 1094,
+        "thoughts_tokens": null,
+        "total_tokens": 4115,
+        "estimated_cost_usd": 0.00055477,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
       }
     ],
-    "total_latency_seconds": 97.5215,
-    "total_prompt_tokens": 7861,
-    "total_completion_tokens": 2184,
-    "total_tokens": 10045,
-    "total_estimated_cost_usd": 0.00124477,
+    "total_latency_seconds": 15.7065,
+    "total_prompt_tokens": 7703,
+    "total_completion_tokens": 2079,
+    "total_thoughts_tokens": 0,
+    "total_tokens": 9782,
+    "total_estimated_cost_usd": 0.00120142,
     "call_count": 4
   }
 }
