@@ -1,16 +1,18 @@
 """Gemini model pricing table and cost calculation utility.
 
-Prices are USD per 1 million tokens (as published by Google AI).
+Prices are USD per 1 million tokens (Standard Paid Tier, as published by Google AI).
+Note: Free Tier usage has $0 charge (subject to rate limits).
 Update this table when Google revises pricing.
 
 References:
-  https://ai.google.dev/pricing
+  https://ai.google.dev/gemini-api/docs/pricing (redirects to https://aistudio.google.com/docs/pricing)
 """
 
 from typing import Dict, Optional, Tuple
 
 
-# (prompt_price_per_1m, completion_price_per_1m) in USD
+# (prompt_price_per_1m, completion_price_per_1m) in USD — Standard Paid Tier
+# Note: Output pricing includes thinking tokens on Gemini 2.5 / 3.x models.
 _PRICING: Dict[str, Tuple[float, float]] = {
     # Gemini 2.5 series
     "gemini-2.5-flash": (0.15, 0.60),
@@ -22,14 +24,14 @@ _PRICING: Dict[str, Tuple[float, float]] = {
     "gemini-1.5-flash": (0.075, 0.30),
     "gemini-1.5-flash-8b": (0.0375, 0.15),
     "gemini-1.5-pro": (1.25, 5.00),
-    # Gemini 3.x series
-    "gemini-3.5-flash-lite": (0.075, 0.30),
-    "gemini-3.1-flash-lite": (0.075, 0.30),
+    # Gemini 3.x series (verified against https://aistudio.google.com/docs/pricing)
+    "gemini-3.5-flash-lite": (0.30, 2.50),
+    "gemini-3.1-flash-lite": (0.25, 1.50),
     "gemini-3.5-flash": (0.15, 0.60),
-    "gemini-3.6-flash": (0.15, 0.60),
-    # flash-lite-latest alias (maps to flash-lite pricing)
-    "gemini-flash-lite-latest": (0.075, 0.30),
-    "gemini-flash-lite": (0.075, 0.30),
+    "gemini-3.6-flash": (0.75, 3.75),
+    # flash-lite-latest alias (currently resolves to gemini-3.5-flash-lite)
+    "gemini-flash-lite-latest": (0.30, 2.50),
+    "gemini-flash-lite": (0.30, 2.50),
 }
 
 

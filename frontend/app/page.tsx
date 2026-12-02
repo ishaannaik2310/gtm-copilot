@@ -153,8 +153,11 @@ function PipelineMetricsWidget({ metrics }: { metrics: PipelineMetrics | null | 
             </span>
           )}
           {cost && (
-            <span className="px-1.5 py-0.5 rounded bg-fn-elevated border border-fn-border text-[10px] font-mono text-fn-text-tertiary tabular-nums">
-              {cost}
+            <span
+              className="px-1.5 py-0.5 rounded bg-fn-elevated border border-fn-border text-[10px] font-mono text-fn-text-tertiary tabular-nums"
+              title="Estimated cost based on published Gemini paid-tier rates"
+            >
+              est. {cost}
             </span>
           )}
         </div>
@@ -580,7 +583,7 @@ export default function Home() {
                     <>
                       <span className="text-fn-text-tertiary">•</span>
                       <span className="tabular-nums">
-                        ${currentMetrics.total_estimated_cost_usd < 0.0001
+                        est. ${currentMetrics.total_estimated_cost_usd < 0.0001
                           ? currentMetrics.total_estimated_cost_usd.toExponential(1)
                           : currentMetrics.total_estimated_cost_usd.toFixed(4)}
                       </span>

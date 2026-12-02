@@ -85,9 +85,9 @@ class TestCalculateGeminiCost:
         assert cost > 0
 
     def test_cost_formula_correct(self):
-        # gemini-flash-lite-latest: $0.075/1M prompt, $0.30/1M completion
+        # gemini-flash-lite-latest (resolves to 3.5-flash-lite): $0.30/1M prompt, $2.50/1M completion
         cost = calculate_gemini_cost("gemini-flash-lite-latest", 1_000_000, 1_000_000)
-        expected = 0.075 + 0.30
+        expected = 0.30 + 2.50
         assert abs(cost - expected) < 1e-6
 
     def test_zero_tokens_gives_zero_cost(self):
@@ -127,14 +127,19 @@ class TestCalculateGeminiCost:
         assert cost == round(cost, 8)
 
     def test_versioned_flash_lite_pricing(self):
-        cost = calculate_gemini_cost("gemini-3.5-flash-lite", 1_000_000, 1_000_000)
-        assert cost is not None
-        assert abs(cost - (0.075 + 0.30)) < 1e-6
+        # Published Standard Paid Tier: gemini-3.5-flash-lite ($0.30/$2.50), gemini-3.1-flash-lite ($0.25/$1.50)
+        cost_35 = calculate_gemini_cost("gemini-3.5-flash-lite", 1_000_000, 1_000_000)
+        assert cost_35 is not None
+        assert abs(cost_35 - (0.30 + 2.50)) < 1e-6
+
+        cost_31 = calculate_gemini_cost("gemini-3.1-flash-lite", 1_000_000, 1_000_000)
+        assert cost_31 is not None
+        assert abs(cost_31 - (0.25 + 1.50)) < 1e-6
 
         # Suffixed version must match flash-lite pricing, not flash pricing
         suffixed_cost = calculate_gemini_cost("gemini-3.5-flash-lite-07-2026", 1_000_000, 1_000_000)
         assert suffixed_cost is not None
-        assert abs(suffixed_cost - (0.075 + 0.30)) < 1e-6
+        assert abs(suffixed_cost - (0.30 + 2.50)) < 1e-6
 
 
 # ---------------------------------------------------------------------------
@@ -214,7 +219,8 @@ class TestBaseAgentCallLLM:
         m = agent._call_metrics[0]
         assert m.thoughts_tokens == 800_000
         assert m.model_version == "gemini-3.5-flash-lite"
-        assert abs(m.estimated_cost_usd - 0.375) < 1e-6
+        # 1M prompt ($0.30) + 1M completion including thoughts ($2.50) = $2.80
+        assert abs(m.estimated_cost_usd - 2.80) < 1e-6
 
     @pytest.mark.asyncio
     async def test_call_llm_with_plain_str_response(self, mock_provider):

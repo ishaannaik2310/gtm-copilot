@@ -51,14 +51,14 @@ Claims are cheap. Here's what the system actually caught while I built it:
 - **It exposed a bug I'd never have found by reading output.** First run: 43.8% faithfulness. The fact-checker was flagging real product names as unsupported. The cause wasn't the AI. I was silently truncating the evidence to 400 characters before the auditor saw it. Fixed the pipeline, changed zero prompts, same brief hit 100%.
 - **It caught an email exaggerating a real number.** Source said reps lose 45 minutes per account. The email said "hours of manual research." The auditor flagged it as unsupported. A human proofreader would have missed it.
 
-### It refuses to rubber-stamp
+### Real example runs (`scripts/readme_numbers.py`)
 
-| Company | ICP verdict |
-|---|---|
-| **GitHub** | Poor fit (30%): too large, too mature for the target profile |
-| **Notion** | Out of ICP (35%): late-stage market leader |
+| Company | Model | modelVersion | fit_label | fit_score | Faithfulness | Generated at |
+|---|---|---|---|---|---|---|
+| GitHub | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `poor_fit` | 0.2 | 83.3% | `2026-12-01T16:22:09.751406+00:00` |
+| Notion | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `possible_fit` | 0.5 | 90.0% | `2026-12-01T16:20:52.974270+00:00` |
 
-Ask it about a famous company and it won't flatter you. It tells you the account doesn't match, and why.
+Ask it about a famous company and it won't flatter you. It scores accounts strictly against the sample playbook criteria and shows every flagged claim.
 
 ---
 
@@ -135,6 +135,7 @@ Not a CRM. Not a replacement for your judgment. Not a finished commercial produc
 
 Better you hear it from me.
 
+- **Known limitations:** ICP labels derive from a score with fixed cutoffs (0.7 / 0.4); scores varied 0.4-0.5 across 5 runs at temperature 0, so labels near a cutoff can flip.
 - **The auditor checks facts, not logic.** A "reasonable inference" can pass because it cites real facts, even when the leap between them is weak. Judging reasoning quality is a hard, open problem in LLM evaluation. It's documented, not hidden.
 - **No JavaScript rendering.** Heavily client-rendered sites return thin content. The system reports partial results and says so. It doesn't invent the rest.
 - **Free-tier limits.** Each run makes several sequential LLM calls, and the free Gemini quota allows only a handful of full runs per day. The free Render instance also sleeps when idle, so the first request can take 30-60 seconds to wake up.
