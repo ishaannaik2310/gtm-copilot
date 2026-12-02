@@ -1,46 +1,50 @@
 {
   "_metadata": {
-    "generated_at": "2026-12-01T16:22:09.751406+00:00",
+    "generated_at": "2026-12-02T09:39:02.420005+00:00",
     "model": "gemini-3.5-flash-lite",
     "modelVersion": "gemini-3.5-flash-lite",
-    "git_commit": "6afc5b5cab7afce15fb28922eba862cd1793358c",
-    "faithfulness_score": 0.8333,
+    "git_commit": "1dd3b17dc8e229f5b751c32aec8142f943326ab4",
+    "faithfulness_score": 1.0,
     "company_name": "GitHub",
     "url": "https://github.com"
   },
   "brief": {
     "company_name": "GitHub",
-    "industry": "Enterprise Software & Developer Tools",
+    "industry": "Developer Tools & AI-Powered Software Platform",
     "icp_classification": {
       "fit_score": 0.2,
       "fit_label": "poor_fit",
-      "rationale": "GitHub is an established global enterprise (part of Microsoft) with hundreds of millions of developers, far exceeding the ICP criteria of a Series B to Series D startup with 100 - 1,000 employees and $10M - $100M ARR. While it operates in the Enterprise Software industry, its massive enterprise scale and product offerings represent a clear mismatch with the target company stage and size.",
+      "rationale": "GitHub is an established tech giant (used by 90% of the Fortune 100, with 225M+ developers and massive scale) rather than a Series B to Series D startup with 100\u20131,000 employees and $10M\u2013$100M ARR. While they operate in a tech-related industry and use Kubernetes, their immense scale and maturity place them well outside the target ICP criteria defined in the playbook.",
       "matched_criteria": [
-        "Key Industry: Enterprise Software"
+        "Technology Stack Signal: Kubernetes"
       ],
       "mismatched_criteria": [
-        "Company Size & Stage: Far exceeds 100 - 1,000 employees and Series B-D growth stage (global enterprise with millions of developers and 225M+ users)",
-        "Technology Stack Signals: Uses distinct developer tooling and infrastructure rather than the specified modern data stack (Snowflake, Databricks, BigQuery) and Salesforce/HubSpot CRM"
+        "Company Size & Scale: Exceeds the 100 - 1,000 employee / $10M - $100M ARR range (massively enterprise / Fortune 100 scale)",
+        "Target Company Stage: Well beyond Series B to Series D high-growth B2B SaaS",
+        "Key Industries: Developer Tools vs. Playbook focus on Enterprise Software, DevOps tooling, FinTech, Data Infrastructure (though DevOps tooling is close, GitHub is a platform giant rather than a mid-stage startup)"
       ]
     },
-    "executive_summary": "GitHub is an established global enterprise and market leader in software development platforms, serving over 225 million developers and 90% of the Fortune 100. As part of Microsoft, its massive scale far exceeds our ideal ICP of mid-stage B2B SaaS companies, resulting in a poor strategic fit for outbound prospecting.",
+    "executive_summary": "GitHub is an established tech giant and industry leader in developer tools, supporting over 225 million developers and 90% of the Fortune 100 with code hosting, AI-powered coding agents, and CI/CD automation. Based on our ICP assessment, they are classified as a poor fit due to their massive enterprise scale and maturity far exceeding our mid-stage Series B-D target criteria. However, their platform complexity and developer ecosystem provide clear contextual insights for strategic outreach.",
     "key_products_or_services": [
       "GitHub Repository hosting, code review, and collaboration",
-      "Copilot AI coding agent and Copilot for business",
-      "Actions CI/CD and automation",
-      "Codespaces Cloud development environments",
-      "Code Security Vulnerability detection and remediation",
-      "GitHub Advanced Security and Secret Protection",
-      "Code Quality analysis and Premium Support"
+      "Copilot (AI coding agent for tasks, projects, and automated work)",
+      "Actions (CI/CD and automation)",
+      "Code Quality (Quality analysis, fixes, and enforcement)",
+      "Codespaces (Cloud development environments)",
+      "Secure Code (Vulnerability detection and remediation)",
+      "Secret Protection (Secret scanning and leak prevention)",
+      "GitHub Advanced Security",
+      "Copilot for business",
+      "Premium Support"
     ],
     "likely_pain_points": [
-      "Managing massive scale and high-frequency infrastructure operations (supporting 230+ repository creations per minute and 43M+ monthly pull requests).",
-      "Maintaining low-latency code review and AI agent performance (Copilot Fusion) across millions of concurrent global developers.",
-      "Ensuring robust enterprise-grade security and secret leak prevention across massive public and private open-source codebases (800M+ repositories)."
+      "Managing massive code repository scaling challenges across hundreds of millions of public and open-source repositories.",
+      "Ensuring robust security vulnerability detection and secret leak prevention at massive global enterprise scale.",
+      "Maintaining consistent code quality enforcement and automated CI/CD pipeline efficiency across diverse developer workflows."
     ],
     "suggested_talk_tracks": [
-      "Accelerated Time-to-Insight: For large engineering organizations managing massive operational complexity, automatically compiling structured technical dossiers can streamline internal cross-team alignment and playbook execution.",
-      "Context-Aware Sales Plays: Seamlessly match complex developer workflows and tooling challenges with dynamic internal battlecards and talk tracks to empower technical sales and enablement teams."
+      "When engaging large engineering organizations, leverage our 'Accelerated Time-to-Insight' value proposition to demonstrate how automated account dossiers can condense manual research and streamline complex technical prospecting.",
+      "Utilize our 'Context-Aware Sales Plays' value prop to map enterprise prospect pain points directly to internal playbook battlecards, ensuring messaging aligns with high-velocity software platforms."
     ],
     "objection_handling_notes": [
       "Objection: 'Our reps already use LinkedIn Sales Navigator and manual Google searches.' -> Response: 'Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain points directly to your playbook value props. Our tool condenses 45 minutes of manual context gathering into an actionable brief with source citations.'",
@@ -52,149 +56,174 @@
   },
   "fact_checks": [
     {
-      "claim": "GitHub is an established global enterprise and market leader in software development platforms, serving over 225 million developers and 90% of the Fortune 100.",
+      "claim": "GitHub is an established tech giant and industry leader in developer tools, supporting over 225 million developers and 90% of the Fortune 100 with code hosting, AI-powered coding agents, and CI/CD automation.",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: '225M+ developers building on GitHub' and '90% of the Fortune 100 uses GitHub'.",
+      "supporting_evidence": "Source text states: 'Join the world's most widely adopted, AI-powered developer platform where millions of developers, businesses... 225M+ developers building on GitHub', '90% of the Fortune 100 uses GitHub', and lists features including 'Repository hosting, code review, and collaboration', 'Copilot AI coding agent for tasks, projects, and automated work', and 'Actions CI/CD and automation'.",
       "confidence": 1.0
     },
     {
-      "claim": "As part of Microsoft, its massive scale far exceeds our ideal ICP of mid-stage B2B SaaS companies, resulting in a poor strategic fit for outbound prospecting.",
-      "status": "unsupported",
-      "supported": false,
-      "supporting_evidence": "The source text mentions GitHub's scale and metrics (225M+ developers, 90% Fortune 100) and the ICP criteria in the playbook (Series B to Series D, 100-1,000 employees), but it nowhere states that GitHub is 'part of Microsoft' or that it results in a 'poor strategic fit for outbound prospecting.'",
-      "confidence": 0.0
+      "claim": "Based on our ICP assessment, they are classified as a poor fit due to their massive enterprise scale and maturity far exceeding our mid-stage Series B-D target criteria.",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Pipeline classification result states: 'fit_label: poor_fit', 'rationale: GitHub is an established tech giant... rather than a Series B to Series D startup with 100\u20131,000 employees and $10M\u2013$100M ARR... their immense scale and maturity place them well outside the target ICP criteria defined in the playbook.'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "However, their platform complexity and developer ecosystem provide clear contextual insights for strategic outreach.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Derived from the combination of GitHub's extensive platform feature data (Actions, Codespaces, Security features) and the pipeline evaluation acknowledging their massive scale and developer footprint.",
+      "confidence": 0.85
     },
     {
       "claim": "GitHub offers or provides: GitHub Repository hosting, code review, and collaboration",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'GitHub Repository hosting, code review, and collaboration'",
+      "supporting_evidence": "Source text states: 'GitHub Platform GitHub Repository hosting, code review, and collaboration'",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Copilot AI coding agent and Copilot for business",
+      "claim": "GitHub offers or provides: Copilot (AI coding agent for tasks, projects, and automated work)",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'Copilot AI coding agent for tasks, projects, and automated work' and 'Copilot for business Enterprise-grade AI features'.",
+      "supporting_evidence": "Source text states: 'Copilot AI coding agent for tasks, projects, and automated work'",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Actions CI/CD and automation",
+      "claim": "GitHub offers or provides: Actions (CI/CD and automation)",
       "status": "directly_supported",
       "supported": true,
       "supporting_evidence": "Source text states: 'Actions CI/CD and automation'",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Codespaces Cloud development environments",
+      "claim": "GitHub offers or provides: Code Quality (Quality analysis, fixes, and enforcement)",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text states: 'Code Quality Quality analysis, fixes, and enforcement'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Codespaces (Cloud development environments)",
       "status": "directly_supported",
       "supported": true,
       "supporting_evidence": "Source text states: 'Codespaces Cloud development environments'",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Code Security Vulnerability detection and remediation",
+      "claim": "GitHub offers or provides: Secure Code (Vulnerability detection and remediation)",
       "status": "directly_supported",
       "supported": true,
       "supporting_evidence": "Source text states: 'Secure Code Security Vulnerability detection and remediation'",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: GitHub Advanced Security and Secret Protection",
+      "claim": "GitHub offers or provides: Secret Protection (Secret scanning and leak prevention)",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'GitHub Advanced Security Enterprise-grade code security' and 'Secret Protection Secret scanning and leak prevention'.",
+      "supporting_evidence": "Source text states: 'Secret Protection Secret scanning and leak prevention'",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Code Quality analysis and Premium Support",
+      "claim": "GitHub offers or provides: GitHub Advanced Security",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'Code Quality Quality analysis, fixes, and enforcement' and 'Premium Support Enterprise-grade 24/7 support'.",
+      "supporting_evidence": "Add-ons GitHub Advanced Security Enterprise-grade code security",
       "confidence": 1.0
     },
     {
-      "claim": "Pain point or challenge: Managing massive scale and high-frequency infrastructure operations (supporting 230+ repository creations per minute and 43M+ monthly pull requests).",
+      "claim": "GitHub offers or provides: Copilot for business",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Add-ons [...] Copilot for business Enterprise-grade AI features",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Premium Support",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Add-ons [...] Premium Support Enterprise-grade 24/7 support",
+      "confidence": 1.0
+    },
+    {
+      "claim": "Pain point or challenge: Managing massive code repository scaling challenges across hundreds of millions of public and open-source repositories.",
       "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Source text explicitly provides the underlying metrics: '230+ repositories created every minute' and '43M+ pull requests merged each month', which logically reflect high-frequency platform operations.",
+      "supporting_evidence": "Source text states: '800M 800M public and open source repositories', '225M+ 225M+ developers building on GitHub', and '230+ repositories created every minute', from which managing massive code repository scale naturally follows.",
+      "confidence": 0.85
+    },
+    {
+      "claim": "Pain point or challenge: Ensuring robust security vulnerability detection and secret leak prevention at massive global enterprise scale.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Source text lists features like 'Secure Code Security Vulnerability detection and remediation', 'Secret Protection Secret scanning and leak prevention', and 'GitHub Advanced Security Enterprise-grade code security', making security vulnerability detection and secret leak prevention key functional areas/challenges addressed by the platform.",
       "confidence": 0.9
     },
     {
-      "claim": "Pain point or challenge: Maintaining low-latency code review and AI agent performance (Copilot Fusion) across millions of concurrent global developers.",
-      "status": "unsupported",
-      "supported": false,
-      "supporting_evidence": "The source text mentions 'Copilot Fusion selects or combines models to balance quality, speed, and cost for the task' and that GitHub has millions of developers, but it never states that maintaining low-latency code review and AI agent performance across millions of concurrent global developers is a specific pain point or challenge for GitHub.",
-      "confidence": 0.95
-    },
-    {
-      "claim": "Pain point or challenge: Ensuring robust enterprise-grade security and secret leak prevention across massive public and private open-source codebases (800M+ repositories).",
+      "claim": "Pain point or challenge: Maintaining consistent code quality enforcement and automated CI/CD pipeline efficiency across diverse developer workflows.",
       "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Source text states: '800M 800M public and open source repositories', 'GitHub Advanced Security Enterprise-grade code security', and 'Secret Protection Secret scanning and leak prevention'. While the text highlights these features and repository counts, framing them as an operational pain point or challenge is a reasonable inference based on the presence of these security products and massive scale.",
-      "confidence": 0.85
+      "supporting_evidence": "Source text mentions 'Actions CI/CD and automation' and 'Code Quality Quality analysis, fixes, and enforcement', indicating that maintaining code quality enforcement and CI/CD efficiency are core platform capabilities and operational considerations.",
+      "confidence": 0.9
     }
   ],
-  "overall_faithfulness_score": 0.8333,
-  "flagged_claims": [
-    "As part of Microsoft, its massive scale far exceeds our ideal ICP of mid-stage B2B SaaS companies, resulting in a poor strategic fit for outbound prospecting.",
-    "Pain point or challenge: Maintaining low-latency code review and AI agent performance (Copilot Fusion) across millions of concurrent global developers."
-  ],
+  "overall_faithfulness_score": 1.0,
+  "flagged_claims": [],
   "metrics": {
     "agent_calls": [
       {
         "agent_name": "ResearchAgent",
-        "latency_seconds": 2.2645618000005925,
-        "prompt_tokens": 3060,
-        "completion_tokens": 337,
+        "latency_seconds": 1.7043659000009939,
+        "prompt_tokens": 3035,
+        "completion_tokens": 306,
         "thoughts_tokens": null,
-        "total_tokens": 3397,
-        "estimated_cost_usd": 0.0003306,
+        "total_tokens": 3341,
+        "estimated_cost_usd": 0.0016755,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "icp_classifier_agent",
-        "latency_seconds": 1.727274300001227,
-        "prompt_tokens": 1176,
-        "completion_tokens": 241,
+        "latency_seconds": 1.7714608000005683,
+        "prompt_tokens": 1167,
+        "completion_tokens": 287,
         "thoughts_tokens": null,
-        "total_tokens": 1417,
-        "estimated_cost_usd": 0.0001605,
+        "total_tokens": 1454,
+        "estimated_cost_usd": 0.0010676,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "synthesis_agent",
-        "latency_seconds": 2.52825379999922,
-        "prompt_tokens": 1693,
-        "completion_tokens": 547,
+        "latency_seconds": 2.478525200000149,
+        "prompt_tokens": 1731,
+        "completion_tokens": 590,
         "thoughts_tokens": null,
-        "total_tokens": 2240,
-        "estimated_cost_usd": 0.00029108,
+        "total_tokens": 2321,
+        "estimated_cost_usd": 0.0019943,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 2.0955862999999226,
-        "prompt_tokens": 3860,
-        "completion_tokens": 310,
+        "latency_seconds": 2.1871708999988186,
+        "prompt_tokens": 3538,
+        "completion_tokens": 582,
         "thoughts_tokens": null,
-        "total_tokens": 4170,
-        "estimated_cost_usd": 0.0003825,
+        "total_tokens": 4120,
+        "estimated_cost_usd": 0.0025164,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 2.9985962999999174,
-        "prompt_tokens": 4012,
-        "completion_tokens": 962,
+        "latency_seconds": 3.606047100000069,
+        "prompt_tokens": 3664,
+        "completion_tokens": 984,
         "thoughts_tokens": null,
-        "total_tokens": 4974,
-        "estimated_cost_usd": 0.0005895,
+        "total_tokens": 4648,
+        "estimated_cost_usd": 0.0035592,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       }
@@ -202,66 +231,66 @@
     "per_agent_breakdown": [
       {
         "agent_name": "ResearchAgent",
-        "latency_seconds": 2.2645618000005925,
-        "prompt_tokens": 3060,
-        "completion_tokens": 337,
+        "latency_seconds": 1.7043659000009939,
+        "prompt_tokens": 3035,
+        "completion_tokens": 306,
         "thoughts_tokens": null,
-        "total_tokens": 3397,
-        "estimated_cost_usd": 0.0003306,
+        "total_tokens": 3341,
+        "estimated_cost_usd": 0.0016755,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "icp_classifier_agent",
-        "latency_seconds": 1.727274300001227,
-        "prompt_tokens": 1176,
-        "completion_tokens": 241,
+        "latency_seconds": 1.7714608000005683,
+        "prompt_tokens": 1167,
+        "completion_tokens": 287,
         "thoughts_tokens": null,
-        "total_tokens": 1417,
-        "estimated_cost_usd": 0.0001605,
+        "total_tokens": 1454,
+        "estimated_cost_usd": 0.0010676,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "synthesis_agent",
-        "latency_seconds": 2.52825379999922,
-        "prompt_tokens": 1693,
-        "completion_tokens": 547,
+        "latency_seconds": 2.478525200000149,
+        "prompt_tokens": 1731,
+        "completion_tokens": 590,
         "thoughts_tokens": null,
-        "total_tokens": 2240,
-        "estimated_cost_usd": 0.00029108,
+        "total_tokens": 2321,
+        "estimated_cost_usd": 0.0019943,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 2.0955862999999226,
-        "prompt_tokens": 3860,
-        "completion_tokens": 310,
+        "latency_seconds": 2.1871708999988186,
+        "prompt_tokens": 3538,
+        "completion_tokens": 582,
         "thoughts_tokens": null,
-        "total_tokens": 4170,
-        "estimated_cost_usd": 0.0003825,
+        "total_tokens": 4120,
+        "estimated_cost_usd": 0.0025164,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 2.9985962999999174,
-        "prompt_tokens": 4012,
-        "completion_tokens": 962,
+        "latency_seconds": 3.606047100000069,
+        "prompt_tokens": 3664,
+        "completion_tokens": 984,
         "thoughts_tokens": null,
-        "total_tokens": 4974,
-        "estimated_cost_usd": 0.0005895,
+        "total_tokens": 4648,
+        "estimated_cost_usd": 0.0035592,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       }
     ],
-    "total_latency_seconds": 11.6143,
-    "total_prompt_tokens": 13801,
-    "total_completion_tokens": 2397,
+    "total_latency_seconds": 11.7476,
+    "total_prompt_tokens": 13135,
+    "total_completion_tokens": 2749,
     "total_thoughts_tokens": 0,
-    "total_tokens": 16198,
-    "total_estimated_cost_usd": 0.00175418,
+    "total_tokens": 15884,
+    "total_estimated_cost_usd": 0.010813,
     "call_count": 5
   }
 }

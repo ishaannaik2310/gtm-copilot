@@ -1,0 +1,296 @@
+{
+  "_metadata": {
+    "generated_at": "2026-12-02T09:30:43.311252+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "git_commit": "1dd3b17dc8e229f5b751c32aec8142f943326ab4",
+    "faithfulness_score": 1.0,
+    "company_name": "GitHub",
+    "url": "https://github.com"
+  },
+  "brief": {
+    "company_name": "GitHub",
+    "industry": "Developer Platform / Software Development Tooling",
+    "icp_classification": {
+      "fit_score": 0.2,
+      "fit_label": "poor_fit",
+      "rationale": "GitHub is an established global market leader and subsidiary of Microsoft with massive scale (225M+ developers, 90% of Fortune 100), vastly exceeding the playbook's company size (100 - 1,000 employees) and ARR ($10M - $100M) thresholds for Series B to Series D high-growth B2B SaaS organizations. While there is minor overlap in tech stack (Kubernetes) and industry (Developer Platform / Software Development Tooling vs DevOps tooling), the scale and maturity mismatch makes them a poor fit for this specific ICP.",
+      "matched_criteria": [
+        "Technology Stack Signal: Kubernetes"
+      ],
+      "mismatched_criteria": [
+        "Company Size & Scale: Exceeds 100 - 1,000 employee limit (global enterprise scale)",
+        "Company Stage: Enterprise/Subsidiary rather than Series B to Series D high-growth B2B SaaS"
+      ]
+    },
+    "executive_summary": "GitHub is an established global market leader and Microsoft subsidiary boasting immense developer scale (225M+ developers, 90% of the Fortune 100) and high-volume code collaboration activity. Based on our ICP assessment, they represent a poor fit (Fit Score: 0.2) due to vastly exceeding our target company size (100 - 1,000 employees) and stage criteria (Series B to D high-growth B2B SaaS). However, minor stack overlap exists around Kubernetes.",
+    "key_products_or_services": [
+      "GitHub Repository hosting, code review, and collaboration",
+      "Copilot AI coding agent & Copilot Fusion",
+      "Actions CI/CD and automation",
+      "Code Quality analysis, fixes, and enforcement",
+      "Codespaces Cloud development environments",
+      "Secure Code Vulnerability detection and remediation",
+      "Secret Protection secret scanning and leak prevention",
+      "GitHub Advanced Security",
+      "Copilot for business",
+      "Premium Support"
+    ],
+    "likely_pain_points": [
+      "Managing massive scale and operational throughput with over 230+ repositories created every minute and 43M+ monthly merged pull requests.",
+      "Balancing complex multi-model AI inference costs and performance tradeoffs (as seen with introducing Copilot Fusion to select/combine models for quality, speed, and cost).",
+      "Enforcing consistent enterprise-grade security, secret protection, and code quality governance across hundreds of millions of public, open-source, and private repositories."
+    ],
+    "suggested_talk_tracks": [
+      "Even for global developer platforms managing massive scale like GitHub, engineering and enterprise sales teams spend valuable pre-call hours manually gathering context. Our tool automatically compiles structured account dossiers and playbook guidelines to accelerate time-to-insight.",
+      "Managing complex developer ecosystems involves mapping technical pain points to GTM motions; our solution dynamically matches prospect challenges with internal playbook battlecards and talk tracks to streamline sales conversations.",
+      "When scaling technical platforms, ensuring factual accuracy is critical. Every generated claim in our pipeline is audited against retrieved web sources or internal playbooks and assigned a clear verification label to eliminate hallucinations."
+    ],
+    "objection_handling_notes": [
+      "Objection: 'Our reps already use LinkedIn Sales Navigator and manual Google searches.' -> Response: 'Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain points directly to your playbook value props. Our tool condenses 45 minutes of manual context gathering into an actionable brief with source citations.'",
+      "Objection: 'AI tools often hallucinate facts that embarrass reps on calls.' -> Response: 'Our pipeline uses an LLM-based claim audit step that cross-references every factual assertion against indexed source documents before scoring overall faithfulness and flagging unsupported claims.'"
+    ],
+    "source_urls": [
+      "https://github.com"
+    ]
+  },
+  "fact_checks": [
+    {
+      "claim": "GitHub is an established global market leader and Microsoft subsidiary boasting immense developer scale (225M+ developers, 90% of the Fortune 100) and high-volume code collaboration activity.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Source text states: 'Join the world's most widely adopted, AI-powered developer platform where millions of developers, businesses... build software', '225M+ developers building on GitHub', and '90% of the Fortune 100 uses GitHub'. (Note: Microsoft subsidiary status is external knowledge not explicitly in text, but scale metrics are directly grounded).",
+      "confidence": 0.9
+    },
+    {
+      "claim": "Based on our ICP assessment, they represent a poor fit (Fit Score: 0.2) due to vastly exceeding our target company size (100 - 1,000 employees) and stage criteria (Series B to D high-growth B2B SaaS).",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Pipeline classification result states: 'fit_label: poor_fit', 'fit_score: 0.2', and 'exceeding the playbook's company size (100 - 1,000 employees) and ARR ($10M - $100M) thresholds for Series B to Series D high-growth B2B SaaS organizations.'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "However, minor stack overlap exists around Kubernetes.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Pipeline classification rationale notes: 'matched_criteria: Technology Stack Signal: Kubernetes', alongside the source text mentioning Kubernetes security features like Kubescape.",
+      "confidence": 0.95
+    },
+    {
+      "claim": "GitHub offers or provides: GitHub Repository hosting, code review, and collaboration",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text states: 'GitHub Repository hosting, code review, and collaboration'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Copilot AI coding agent & Copilot Fusion",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text states: 'Copilot AI coding agent for tasks, projects, and automated work' and 'Copilot Fusion selects or combines models...'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Actions CI/CD and automation",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text states: 'Actions CI/CD and automation'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Code Quality analysis, fixes, and enforcement",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text states: 'Code Quality Quality analysis, fixes, and enforcement'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Codespaces Cloud development environments",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text states: 'Codespaces Cloud development environments'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Secure Code Vulnerability detection and remediation",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text states: 'Secure Code Security Vulnerability detection and remediation'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Secret Protection secret scanning and leak prevention",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text states: 'Secret Protection Secret scanning and leak prevention'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: GitHub Advanced Security",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Add-ons GitHub Advanced Security Enterprise-grade code security",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Copilot for business",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Copilot for business Enterprise-grade AI features",
+      "confidence": 1.0
+    },
+    {
+      "claim": "GitHub offers or provides: Premium Support",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Premium Support Enterprise-grade 24/7 support",
+      "confidence": 1.0
+    },
+    {
+      "claim": "Pain point or challenge: Managing massive scale and operational throughput with over 230+ repositories created every minute and 43M+ monthly merged pull requests.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Source text explicitly mentions '230+ repositories created every minute' and '43M+ pull requests merged each month', which logically represent operational scale and throughput managed by the platform.",
+      "confidence": 0.95
+    },
+    {
+      "claim": "Pain point or challenge: Balancing complex multi-model AI inference costs and performance tradeoffs (as seen with introducing Copilot Fusion to select/combine models for quality, speed, and cost).",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Let Copilot handle the models Copilot Fusion selects or combines models to balance quality, speed, and cost for the task.",
+      "confidence": 1.0
+    },
+    {
+      "claim": "Pain point or challenge: Enforcing consistent enterprise-grade security, secret protection, and code quality governance across hundreds of millions of public, open-source, and private repositories.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Source text mentions features like 'Code Quality Quality analysis, fixes, and enforcement', 'Secure Code Security Vulnerability detection and remediation', 'Secret Protection Secret scanning and leak prevention', and '800M public and open source repositories', supporting the inference of managing security and governance at scale.",
+      "confidence": 0.9
+    }
+  ],
+  "overall_faithfulness_score": 1.0,
+  "flagged_claims": [],
+  "metrics": {
+    "agent_calls": [
+      {
+        "agent_name": "ResearchAgent",
+        "latency_seconds": 1.4454339000003529,
+        "prompt_tokens": 3023,
+        "completion_tokens": 322,
+        "thoughts_tokens": null,
+        "total_tokens": 3345,
+        "estimated_cost_usd": 0.0017119,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "icp_classifier_agent",
+        "latency_seconds": 1.0921356999988348,
+        "prompt_tokens": 1171,
+        "completion_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 1423,
+        "estimated_cost_usd": 0.0009813,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "synthesis_agent",
+        "latency_seconds": 3.3607498000001215,
+        "prompt_tokens": 1701,
+        "completion_tokens": 675,
+        "thoughts_tokens": null,
+        "total_tokens": 2376,
+        "estimated_cost_usd": 0.0021978,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "fact_check_agent",
+        "latency_seconds": 2.186278199998924,
+        "prompt_tokens": 4136,
+        "completion_tokens": 583,
+        "thoughts_tokens": null,
+        "total_tokens": 4719,
+        "estimated_cost_usd": 0.0026983,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "fact_check_agent",
+        "latency_seconds": 2.8319891000010102,
+        "prompt_tokens": 4214,
+        "completion_tokens": 974,
+        "thoughts_tokens": null,
+        "total_tokens": 5188,
+        "estimated_cost_usd": 0.0036992,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      }
+    ],
+    "per_agent_breakdown": [
+      {
+        "agent_name": "ResearchAgent",
+        "latency_seconds": 1.4454339000003529,
+        "prompt_tokens": 3023,
+        "completion_tokens": 322,
+        "thoughts_tokens": null,
+        "total_tokens": 3345,
+        "estimated_cost_usd": 0.0017119,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "icp_classifier_agent",
+        "latency_seconds": 1.0921356999988348,
+        "prompt_tokens": 1171,
+        "completion_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 1423,
+        "estimated_cost_usd": 0.0009813,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "synthesis_agent",
+        "latency_seconds": 3.3607498000001215,
+        "prompt_tokens": 1701,
+        "completion_tokens": 675,
+        "thoughts_tokens": null,
+        "total_tokens": 2376,
+        "estimated_cost_usd": 0.0021978,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "fact_check_agent",
+        "latency_seconds": 2.186278199998924,
+        "prompt_tokens": 4136,
+        "completion_tokens": 583,
+        "thoughts_tokens": null,
+        "total_tokens": 4719,
+        "estimated_cost_usd": 0.0026983,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "fact_check_agent",
+        "latency_seconds": 2.8319891000010102,
+        "prompt_tokens": 4214,
+        "completion_tokens": 974,
+        "thoughts_tokens": null,
+        "total_tokens": 5188,
+        "estimated_cost_usd": 0.0036992,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      }
+    ],
+    "total_latency_seconds": 10.9166,
+    "total_prompt_tokens": 14245,
+    "total_completion_tokens": 2806,
+    "total_thoughts_tokens": 0,
+    "total_tokens": 17051,
+    "total_estimated_cost_usd": 0.0112885,
+    "call_count": 5
+  }
+}

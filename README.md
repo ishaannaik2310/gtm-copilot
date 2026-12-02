@@ -55,8 +55,8 @@ Claims are cheap. Here's what the system actually caught while I built it:
 
 | Company | Model | modelVersion | fit_label | fit_score | Faithfulness | Generated at |
 |---|---|---|---|---|---|---|
-| GitHub | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `poor_fit` | 0.2 | 83.3% | `2026-12-01T16:22:09.751406+00:00` |
-| Notion | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `possible_fit` | 0.5 | 90.0% | `2026-12-01T16:20:52.974270+00:00` |
+| GitHub | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `poor_fit` | 0.2 | 100.0% | `2026-12-02T09:39:02.420005+00:00` |
+| Notion | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `possible_fit` | 0.5 | 90.0% | `2026-12-02T09:37:51.624450+00:00` |
 
 Ask it about a famous company and it won't flatter you. It scores accounts strictly against the sample playbook criteria and shows every flagged claim.
 
@@ -135,7 +135,7 @@ Not a CRM. Not a replacement for your judgment. Not a finished commercial produc
 
 Better you hear it from me.
 
-- **Known limitations:** ICP labels derive from a score with fixed cutoffs (0.7 / 0.4); scores varied 0.4-0.5 across 5 runs at temperature 0, so labels near a cutoff can flip.
+- **Known limitations:** ICP labels derive from a score with fixed cutoffs (0.7 / 0.4); scores varied 0.4-0.5 across 5 runs at temperature 0, so labels near a cutoff can flip. Claims restating the ICP stage's output are checked for consistency with that stage, not against independent evidence.
 - **The auditor checks facts, not logic.** A "reasonable inference" can pass because it cites real facts, even when the leap between them is weak. Judging reasoning quality is a hard, open problem in LLM evaluation. It's documented, not hidden.
 - **No JavaScript rendering.** Heavily client-rendered sites return thin content. The system reports partial results and says so. It doesn't invent the rest.
 - **Free-tier limits.** Each run makes several sequential LLM calls, and the free Gemini quota allows only a handful of full runs per day. The free Render instance also sleeps when idle, so the first request can take 30-60 seconds to wake up.

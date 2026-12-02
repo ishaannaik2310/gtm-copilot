@@ -19,6 +19,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).parent.parent.resolve()
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from typing import Optional
 import chromadb
 from gtm_copilot.config import DEFAULT_GEMINI_MODEL
 from gtm_copilot.ingestion.chunker import chunk_documents
@@ -48,7 +49,7 @@ def get_git_commit_hash() -> str:
         return "unknown"
 
 
-async def capture_brief(company_name: str, url: str, slug: str) -> None:
+async def capture_brief(company_name: str, url: str, slug: str, output_dir: Optional[Path] = None) -> None:
     """Run live AccountBriefOrchestrator and save the unmodified FactCheckedBrief."""
     logger.info("Initializing knowledge base for capture of '%s' (%s)...", company_name, url)
 
@@ -121,9 +122,9 @@ async def capture_brief(company_name: str, url: str, slug: str) -> None:
         **raw_dict,
     }
 
-    output_dir = PROJECT_ROOT / "frontend" / "public" / "examples"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / f"{slug}.json"
+    target_dir = output_dir or (PROJECT_ROOT / "frontend" / "public" / "examples")
+    target_dir.mkdir(parents=True, exist_ok=True)
+    output_file = target_dir / f"{slug}.json"
 
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
@@ -145,9 +146,10 @@ def main() -> None:
     parser.add_argument("--name", required=True, help="Target company name (e.g. Notion)")
     parser.add_argument("--url", required=True, help="Target company website URL (e.g. https://www.notion.so)")
     parser.add_argument("--slug", required=True, help="Output filename slug (e.g. notion)")
+    parser.add_argument("--output-dir", type=Path, default=None, help="Optional target directory for saved JSON")
 
     args = parser.parse_args()
-    asyncio.run(capture_brief(company_name=args.name, url=args.url, slug=args.slug))
+    asyncio.run(capture_brief(company_name=args.name, url=args.url, slug=args.slug, output_dir=args.output_dir))
 
 
 if __name__ == "__main__":

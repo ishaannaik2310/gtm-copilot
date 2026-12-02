@@ -1,0 +1,232 @@
+{
+  "_metadata": {
+    "generated_at": "2026-12-02T09:29:20.248937+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "git_commit": "1dd3b17dc8e229f5b751c32aec8142f943326ab4",
+    "faithfulness_score": 0.7,
+    "company_name": "Notion",
+    "url": "https://www.notion.so"
+  },
+  "brief": {
+    "company_name": "Notion",
+    "industry": "Enterprise Software / Knowledge Management / Productivity",
+    "icp_classification": {
+      "fit_score": 0.5,
+      "fit_label": "possible_fit",
+      "rationale": "Notion strongly aligns with the target industry (Enterprise Software) and utilizes relevant modern tech tools (Slack, Jira, Salesforce, Zendesk). However, based strictly on the provided signals, there is insufficient data to confirm whether Notion meets the specific employee count (100 - 1,000), ARR range ($10M - $100M), funding stage (Series B to D), or geographic focus outlined in the playbook.",
+      "matched_criteria": [
+        "Key Industries: Enterprise Software"
+      ],
+      "mismatched_criteria": [
+        "Company Size & ARR: Specific employee count and ARR range not provided in signals",
+        "Target Company Stage: Specific funding stage not confirmed in signals",
+        "Technology Stack Signals: Modern data stack and cloud environments not explicitly confirmed"
+      ]
+    },
+    "executive_summary": "Notion is a prominent enterprise software provider specializing in knowledge management and productivity solutions, scaling its offerings from small businesses to large enterprise customers. Classified as a possible fit due to aligned industry presence and modern tool usage, Notion presents an opportunity for targeted sales engagement despite unconfirmed exact headcount and ARR metrics.",
+    "key_products_or_services": [
+      "Notion",
+      "Notion AI",
+      "Notion MCP",
+      "Notion for Enterprise",
+      "Company OS"
+    ],
+    "likely_pain_points": [
+      "Managing operational complexity and maintaining productivity across a rapidly expanding user base ranging from startups to massive enterprise accounts.",
+      "Scaling enterprise-grade support and integration capabilities across diverse third-party tools like Slack, Jira, Zendesk, and Salesforce.",
+      "Accelerating the adoption and distinct value delivery of advanced AI capabilities (such as Notion AI and new automated form-building agents) within competitive enterprise workflows."
+    ],
+    "suggested_talk_tracks": [
+      "Accelerated Time-to-Insight: Automatically compiles structured account dossiers from company website content and internal playbook guidelines to help enterprise teams ramp faster.",
+      "Context-Aware Sales Plays: Dynamically matches prospect pain points with internal playbook battlecards and talk tracks to eliminate manual administrative research.",
+      "Fact-Checked Verification: Every generated claim is audited against retrieved web sources or internal playbooks and assigned a clear verification label to highlight potential hallucinations."
+    ],
+    "objection_handling_notes": [
+      "Objection: \"Our reps already use LinkedIn Sales Navigator and manual Google searches.\" -> Response: \"Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain points directly to your playbook value props. Our tool condenses 45 minutes of manual context gathering into an actionable brief with source citations.\"",
+      "Objection: \"AI tools often hallucinate facts that embarrass reps on calls.\" -> Response: \"Our pipeline uses an LLM-based claim audit step that cross-references every factual assertion against indexed source documents before scoring overall faithfulness and flagging unsupported claims.\""
+    ],
+    "source_urls": [
+      "https://www.notion.so"
+    ]
+  },
+  "fact_checks": [
+    {
+      "claim": "Notion is a prominent enterprise software provider specializing in knowledge management and productivity solutions, scaling its offerings from small businesses to large enterprise customers.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Source text mentions 'Notion for Enterprise Small businesses Startups', 'A shared brain for your team and agents | Notion', and 'Notion is where your company\u2019s knowledge and context lives so your team and agents can get more done, faster.'",
+      "confidence": 0.9
+    },
+    {
+      "claim": "Classified as a possible fit due to aligned industry presence and modern tool usage, Notion presents an opportunity for targeted sales engagement despite unconfirmed exact headcount and ARR metrics.",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Pipeline classification result: 'fit_label: possible_fit', 'rationale: Notion strongly aligns with the target industry (Enterprise Software) and utilizes relevant modern tech tools (Slack, Jira, Salesforce, Zendesk). However, based strictly on the provided signals, there is insufficient data to confirm whether Notion meets the specific employee count (100 - 1,000), ARR range ($10M - $100M)...'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "Notion offers or provides: Notion",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text: 'Notion is where your company\u2019s knowledge and context lives'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "Notion offers or provides: Notion AI",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text: 'Notion AI'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "Notion offers or provides: Notion MCP",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text: 'With Notion MCP, you decide what agents can and can\u2019t do.'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "Notion offers or provides: Notion for Enterprise",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text: 'Notion for Enterprise'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "Notion offers or provides: Company OS",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text: 'Company OS'",
+      "confidence": 1.0
+    },
+    {
+      "claim": "Pain point or challenge: Managing operational complexity and maintaining productivity across a rapidly expanding user base ranging from startups to massive enterprise accounts.",
+      "status": "unsupported",
+      "supported": false,
+      "supporting_evidence": "The source text mentions 'Small businesses Startups' and 'Notion for Enterprise', but does not explicitly state 'managing operational complexity' or 'maintaining productivity across a rapidly expanding user base' as a stated pain point or challenge for Notion.",
+      "confidence": 0.85
+    },
+    {
+      "claim": "Pain point or challenge: Scaling enterprise-grade support and integration capabilities across diverse third-party tools like Slack, Jira, Zendesk, and Salesforce.",
+      "status": "unsupported",
+      "supported": false,
+      "supporting_evidence": "While Slack, Jira, Zendesk, and Salesforce are listed with message/issue/ticket/deal counts, the source text does not state that scaling enterprise-grade support and integration across them is a pain point or challenge.",
+      "confidence": 0.85
+    },
+    {
+      "claim": "Pain point or challenge: Accelerating the adoption and distinct value delivery of advanced AI capabilities (such as Notion AI and new automated form-building agents) within competitive enterprise workflows.",
+      "status": "unsupported",
+      "supported": false,
+      "supporting_evidence": "The source mentions features like 'Notion AI' and 'New: Agent can build forms', but does not frame 'accelerating adoption' or 'distinct value delivery' as a specific pain point or challenge experienced by the company.",
+      "confidence": 0.85
+    }
+  ],
+  "overall_faithfulness_score": 0.7,
+  "flagged_claims": [
+    "Pain point or challenge: Managing operational complexity and maintaining productivity across a rapidly expanding user base ranging from startups to massive enterprise accounts.",
+    "Pain point or challenge: Scaling enterprise-grade support and integration capabilities across diverse third-party tools like Slack, Jira, Zendesk, and Salesforce.",
+    "Pain point or challenge: Accelerating the adoption and distinct value delivery of advanced AI capabilities (such as Notion AI and new automated form-building agents) within competitive enterprise workflows."
+  ],
+  "metrics": {
+    "agent_calls": [
+      {
+        "agent_name": "ResearchAgent",
+        "latency_seconds": 1.5295607000007294,
+        "prompt_tokens": 1817,
+        "completion_tokens": 195,
+        "thoughts_tokens": null,
+        "total_tokens": 2012,
+        "estimated_cost_usd": 0.0010326,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "icp_classifier_agent",
+        "latency_seconds": 1.8407594000000245,
+        "prompt_tokens": 1056,
+        "completion_tokens": 215,
+        "thoughts_tokens": null,
+        "total_tokens": 1271,
+        "estimated_cost_usd": 0.0008543,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "synthesis_agent",
+        "latency_seconds": 2.1684146000006876,
+        "prompt_tokens": 1552,
+        "completion_tokens": 517,
+        "thoughts_tokens": null,
+        "total_tokens": 2069,
+        "estimated_cost_usd": 0.0017581,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "fact_check_agent",
+        "latency_seconds": 2.8613472999986698,
+        "prompt_tokens": 2956,
+        "completion_tokens": 1018,
+        "thoughts_tokens": null,
+        "total_tokens": 3974,
+        "estimated_cost_usd": 0.0034318,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      }
+    ],
+    "per_agent_breakdown": [
+      {
+        "agent_name": "ResearchAgent",
+        "latency_seconds": 1.5295607000007294,
+        "prompt_tokens": 1817,
+        "completion_tokens": 195,
+        "thoughts_tokens": null,
+        "total_tokens": 2012,
+        "estimated_cost_usd": 0.0010326,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "icp_classifier_agent",
+        "latency_seconds": 1.8407594000000245,
+        "prompt_tokens": 1056,
+        "completion_tokens": 215,
+        "thoughts_tokens": null,
+        "total_tokens": 1271,
+        "estimated_cost_usd": 0.0008543,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "synthesis_agent",
+        "latency_seconds": 2.1684146000006876,
+        "prompt_tokens": 1552,
+        "completion_tokens": 517,
+        "thoughts_tokens": null,
+        "total_tokens": 2069,
+        "estimated_cost_usd": 0.0017581,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      },
+      {
+        "agent_name": "fact_check_agent",
+        "latency_seconds": 2.8613472999986698,
+        "prompt_tokens": 2956,
+        "completion_tokens": 1018,
+        "thoughts_tokens": null,
+        "total_tokens": 3974,
+        "estimated_cost_usd": 0.0034318,
+        "model": "gemini-3.5-flash-lite",
+        "model_version": "gemini-3.5-flash-lite"
+      }
+    ],
+    "total_latency_seconds": 8.4001,
+    "total_prompt_tokens": 7381,
+    "total_completion_tokens": 1945,
+    "total_thoughts_tokens": 0,
+    "total_tokens": 9326,
+    "total_estimated_cost_usd": 0.0070768,
+    "call_count": 4
+  }
+}
