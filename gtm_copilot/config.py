@@ -102,3 +102,5 @@ log_gemini_key_status(GEMINI_API_KEY)
 # Web Ingestion & Scraping Configuration
 WEB_FETCH_TIMEOUT_SECONDS = float(os.getenv("WEB_FETCH_TIMEOUT_SECONDS") or "10.0")
 MAX_WEB_CONTENT_CHARS = int(os.getenv("MAX_WEB_CONTENT_CHARS") or "8000")
+MAX_TOTAL_WEB_CHARS = int(os.getenv("MAX_TOTAL_WEB_CHARS") or "12000")
+MAX_CRAWL_PAGES = int(os.getenv("MAX_CRAWL_PAGES") or "4")

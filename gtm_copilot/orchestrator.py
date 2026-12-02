@@ -31,6 +31,15 @@ def _extract_source_body(entry: str) -> str:
     return entry.strip()
 
 
+class PipelineStageError(RuntimeError):
+    """Structured error raised when a pipeline stage fails with a diagnosed error_code."""
+
+    def __init__(self, error_code: str, message: str):
+        super().__init__(message)
+        self.error_code = error_code
+        self.user_message = message
+
+
 class AccountBriefOrchestrator:
     """Coordinates Research -> ICP Classification -> Synthesis -> Fact-Check and Outreach workflows."""
 
@@ -144,10 +153,17 @@ class AccountBriefOrchestrator:
         logger.info("[1/4] Executing ResearchAgent...")
         research_output = await self.research_agent.run(input)
 
-        # Fail early if a target URL was specified but no readable web content could be retrieved
-        if input.url and not any("[Web Content" in ctx for ctx in research_output.raw_context_used):
-            if research_output.errors:
-                raise RuntimeError(research_output.errors[0])
+        # Fail early if a target URL was specified (without pasted_text fallback) and no readable web content was retrieved
+        if input.url and not input.pasted_text and not any("[Web Content" in ctx for ctx in research_output.raw_context_used):
+            if research_output.errors or research_output.error_code:
+                raise PipelineStageError(
+                    error_code=research_output.error_code or "fetch_error",
+                    message=(
+                        research_output.errors[0]
+                        if research_output.errors
+                        else (research_output.error_code or "Failed to fetch website content.")
+                    ),
+                )
 
         # 2. ICP Classifier Stage
         logger.info("[2/4] Executing ICPClassifierAgent...")

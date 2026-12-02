@@ -1,5 +1,6 @@
 """Pydantic v2 domain models for GTM Ops Copilot."""
 
+import re
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Literal, Optional
@@ -113,17 +114,23 @@ class Account(BaseModel):
 def normalize_url(url: Optional[str]) -> Optional[str]:
     """Normalize website URL by stripping whitespace, trailing slashes,
 
-    and prepending https:// if scheme is missing.
+    and prepending https:// if no scheme is present (preserving non-http schemes
+    such as file:// or ftp:// so safe_fetch can explicitly reject them).
     """
     if not url:
         return None
     cleaned = url.strip()
     if not cleaned:
         return None
-    if not cleaned.startswith("http://") and not cleaned.startswith("https://"):
+    lower = cleaned.lower()
+    if "://" in cleaned or re.match(r"^(javascript|data|mailto|tel|vbscript|about|blob):", lower):
+        if lower.startswith("http://"):
+            cleaned = f"http://{cleaned[7:]}"
+        elif lower.startswith("https://"):
+            cleaned = f"https://{cleaned[8:]}"
+    else:
         cleaned = f"https://{cleaned}"
-    cleaned = cleaned.rstrip("/")
-    return cleaned
+    return cleaned.rstrip("/")
 
 
 class ResearchInput(BaseModel):
@@ -137,17 +144,24 @@ class ResearchInput(BaseModel):
         default=None,
         description="Website or homepage URL of the target company.",
     )
+    pasted_text: Optional[str] = Field(
+        default=None,
+        description="Optional user-provided company text fallback (used when fetching is unavailable or blocked).",
+    )
 
     def model_post_init(self, __context: Any) -> None:
-        """Validate and normalize company_name and url."""
+        """Validate and normalize company_name, url, and pasted_text."""
         if self.company_name:
             self.company_name = self.company_name.strip() or None
         if self.url:
             self.url = normalize_url(self.url)
+        if self.pasted_text:
+            self.pasted_text = self.pasted_text.strip() or None
 
         has_name = bool(self.company_name)
         has_url = bool(self.url)
-        if not has_name and not has_url:
+        has_pasted = bool(self.pasted_text)
+        if not has_name and not has_url and not has_pasted:
             raise ValueError("At least one of 'company_name' or 'url' must be provided.")
 
 
@@ -189,6 +203,10 @@ class ResearchOutput(BaseModel):
     errors: List[str] = Field(
         default_factory=list,
         description="Any non-fatal error messages encountered during web retrieval or extraction.",
+    )
+    error_code: Optional[str] = Field(
+        default=None,
+        description="Machine-readable error code when web retrieval fails.",
     )
 
 

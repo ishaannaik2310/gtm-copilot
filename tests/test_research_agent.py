@@ -1,7 +1,8 @@
 """Unit tests for ResearchAgent."""
 
 import json
-from typing import Any, Optional
+import socket
+from typing import Any, List, Optional
 import httpx
 import pytest
 
@@ -11,6 +12,15 @@ from gtm_copilot.agents.research_agent import (
 )
 from gtm_copilot.llm.base import LLMProvider
 from gtm_copilot.models import Chunk, ResearchInput, ResearchOutput
+
+
+@pytest.fixture(autouse=True)
+def _mock_public_dns_resolution(monkeypatch):
+    """Avoid any live DNS lookups in unit tests using mocked HTTP transports."""
+    async def fake_resolve(hostname: str, port: int) -> List[str]:
+        return ["93.184.216.34"]
+
+    monkeypatch.setattr("gtm_copilot.web.safe_fetch.default_dns_resolve", fake_resolve)
 
 
 class MockLLMProvider(LLMProvider):
@@ -90,6 +100,12 @@ def test_research_input_url_normalization():
     # Path preserved without trailing slash
     inp5 = ResearchInput(url="https://example.com/product/overview/")
     assert inp5.url == "https://example.com/product/overview"
+
+    # Explicit non-HTTP(S) schemes must NOT be prefixed with https://
+    inp6 = ResearchInput(url="file:///etc/passwd")
+    assert inp6.url == "file:///etc/passwd"
+    inp7 = ResearchInput(url="ftp://example.com/data")
+    assert inp7.url == "ftp://example.com/data"
 
 
 def test_extract_visible_text_from_html():
@@ -297,3 +313,229 @@ async def test_research_agent_llm_exception():
     assert result.company_name == "FailCorp"
     assert len(result.errors) >= 1
     assert any("LLM completion error" in err for err in result.errors)
+
+
+@pytest.mark.asyncio
+async def test_research_agent_multi_page_crawl_preferences_budget_and_limit():
+    long_filler = "Enterprise workflow intelligence for modern teams. " * 6
+    pages = {
+        "https://acme.example.com": (
+            "<html><head><title>Acme</title></head><body>"
+            "<nav>"
+            "<a href='/login'>Login</a>"
+            "<a href='/privacy'>Privacy</a>"
+            "<a href='https://external.other.com/about'>External</a>"
+            "<a href='/customers'>Customers</a>"
+            "<a href='/products'>Products</a>"
+            "<a href='/company'>Company</a>"
+            "<a href='/about'>About</a>"
+            "<a href='/solutions'>Solutions</a>"
+            "</nav>"
+            "<p>Acme App Loading...</p>"  # Under 300 chars alone; rescued by extra pages!
+            "</body></html>"
+        ),
+        "https://acme.example.com/about": f"<html><body><h1>About Acme</h1><p>{long_filler}</p></body></html>",
+        "https://acme.example.com/company": f"<html><body><h1>Company Overview</h1><p>{long_filler}</p></body></html>",
+        "https://acme.example.com/products": f"<html><body><h1>Acme Products</h1><p>{long_filler}</p></body></html>",
+        "https://acme.example.com/solutions": f"<html><body><h1>Solutions</h1><p>{long_filler}</p></body></html>",
+        "https://acme.example.com/customers": f"<html><body><h1>Customers</h1><p>{long_filler}</p></body></html>",
+    }
+
+    visited_content_urls: List[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url).rstrip("/")
+        if u.endswith("/robots.txt") or u.endswith("/sitemap.xml"):
+            return httpx.Response(404, text="Not found")
+        visited_content_urls.append(u)
+        if u in pages:
+            return httpx.Response(200, text=pages[u], headers={"Content-Type": "text/html"})
+        return httpx.Response(404, text="Not found")
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    mock_llm = MockLLMProvider(
+        response_text=json.dumps(
+            {
+                "company_name": "Acme Inc",
+                "industry": "Enterprise SaaS",
+                "products_or_services": ["Acme Platform"],
+                "apparent_company_size_signals": "Series B",
+                "recent_news_or_signals": [],
+                "notable_tech_or_tools_mentioned": [],
+            }
+        )
+    )
+
+    agent = ResearchAgent(
+        llm_provider=mock_llm,
+        http_client=client,
+        max_total_web_chars=1200,
+    )
+    result = await agent.run(ResearchInput(company_name="Acme", url="https://acme.example.com"))
+
+    assert result.errors == []
+    assert result.error_code is None
+    # Max 4 pages total per run (homepage + 3 extra)
+    assert len(visited_content_urls) == 4
+    assert len(result.source_urls) <= 4
+    assert "https://acme.example.com/about" in result.source_urls
+    assert "https://acme.example.com/company" in result.source_urls
+    assert "https://acme.example.com/products" in result.source_urls
+    assert "https://acme.example.com/login" not in result.source_urls
+    assert "https://external.other.com/about" not in result.source_urls
+    # Every page labeled with its URL in raw_context_used
+    web_entries = [ctx for ctx in result.raw_context_used if ctx.startswith("[Web Content from ")]
+    assert len(web_entries) == len(result.source_urls)
+    # Respects total character budget
+    total_web_chars = sum(len(entry.split(":\n", 1)[1]) for entry in web_entries)
+    assert total_web_chars <= 1200
+
+
+@pytest.mark.asyncio
+async def test_research_agent_sitemap_discovery_and_robots_disallow():
+    body_text = "Detailed enterprise analytics platform description with strong market adoption. " * 6
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        u = str(request.url).rstrip("/")
+        if u == "https://sitemapco.com":
+            return httpx.Response(
+                200,
+                text="<html><body><p>Thin JS shell</p></body></html>",
+                headers={"Content-Type": "text/html"},
+            )
+        if u == "https://sitemapco.com/robots.txt":
+            return httpx.Response(
+                200,
+                text="User-agent: *\nDisallow: /about\n",
+                headers={"Content-Type": "text/plain"},
+            )
+        if u == "https://sitemapco.com/sitemap.xml":
+            return httpx.Response(
+                200,
+                text=(
+                    "<urlset>"
+                    "<url><loc>https://sitemapco.com/about</loc></url>"
+                    "<url><loc>https://sitemapco.com/products</loc></url>"
+                    "<url><loc>https://other.example/products</loc></url>"
+                    "</urlset>"
+                ),
+                headers={"Content-Type": "application/xml"},
+            )
+        if u == "https://sitemapco.com/about":
+            raise AssertionError("/about was Disallowed by robots.txt and must not be fetched")
+        if u == "https://sitemapco.com/products":
+            return httpx.Response(200, text=f"<html><body><p>{body_text}</p></body></html>", headers={"Content-Type": "text/html"})
+        return httpx.Response(404, text="Not found")
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    mock_llm = MockLLMProvider(response_text=json.dumps({"company_name": "SitemapCo", "industry": "Analytics"}))
+    agent = ResearchAgent(llm_provider=mock_llm, http_client=client)
+
+    result = await agent.run(ResearchInput(company_name="SitemapCo", url="https://sitemapco.com"))
+
+    assert result.errors == []
+    assert "https://sitemapco.com/products" in result.source_urls
+    assert "https://sitemapco.com/about" not in result.source_urls
+    assert "https://other.example/products" not in result.source_urls
+
+
+@pytest.mark.asyncio
+async def test_research_agent_error_codes_all_diagnosed_cases():
+    # 1. blocked_url (private / invalid)
+    agent = ResearchAgent(http_client=httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200))))
+    r_blocked = await agent.run(ResearchInput(url="http://127.0.0.1/admin"))
+    assert r_blocked.error_code == "blocked_url"
+
+    # 2. http_403_blocked
+    client_403 = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(403, text="Forbidden")))
+    r_403 = await ResearchAgent(http_client=client_403).run(ResearchInput(url="https://waf.example.com"))
+    assert r_403.error_code == "http_403_blocked"
+
+    # 3. timeout
+    def raise_timeout(r: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("timed out")
+
+    client_timeout = httpx.AsyncClient(transport=httpx.MockTransport(raise_timeout))
+    r_timeout = await ResearchAgent(http_client=client_timeout).run(ResearchInput(url="https://slow.example.com"))
+    assert r_timeout.error_code == "timeout"
+
+    # 4. too_little_content
+    client_thin = httpx.AsyncClient(
+        transport=httpx.MockTransport(
+            lambda r: httpx.Response(200, text="<html><body>Hi</body></html>", headers={"Content-Type": "text/html"})
+            if str(r.url).rstrip("/") == "https://thin.example.com"
+            else httpx.Response(404, text="Not found")
+        )
+    )
+    r_thin = await ResearchAgent(http_client=client_thin).run(ResearchInput(url="https://thin.example.com"))
+    assert r_thin.error_code == "too_little_content"
+
+    # 5. not_html
+    client_pdf = httpx.AsyncClient(
+        transport=httpx.MockTransport(
+            lambda r: httpx.Response(200, content=b"%PDF-1.5", headers={"Content-Type": "application/pdf"})
+        )
+    )
+    r_pdf = await ResearchAgent(http_client=client_pdf).run(ResearchInput(url="https://pdf.example.com"))
+    assert r_pdf.error_code == "not_html"
+
+    # 6. robots_disallowed (thin home + extra candidate blocked by robots.txt)
+    def robots_handler(r: httpx.Request) -> httpx.Response:
+        u = str(r.url).rstrip("/")
+        if u == "https://robotsblock.example.com":
+            return httpx.Response(200, text="<html><body><a href='/about'>About</a>Hi</body></html>", headers={"Content-Type": "text/html"})
+        if u == "https://robotsblock.example.com/robots.txt":
+            return httpx.Response(200, text="User-agent: *\nDisallow: /about\n", headers={"Content-Type": "text/plain"})
+        return httpx.Response(404, text="Not found")
+
+    client_robots = httpx.AsyncClient(transport=httpx.MockTransport(robots_handler))
+    r_robots = await ResearchAgent(http_client=client_robots).run(ResearchInput(url="https://robotsblock.example.com"))
+    assert r_robots.error_code == "robots_disallowed"
+
+    # 7. dns_failure
+    def bad_dns(host: str, port: int) -> List[str]:
+        raise socket.gaierror("NXDOMAIN")
+
+    r_dns = await ResearchAgent(
+        http_client=httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200))),
+        dns_resolver=bad_dns,
+    ).run(ResearchInput(url="https://nonexistent.invalid"))
+    assert r_dns.error_code == "dns_failure"
+
+
+@pytest.mark.asyncio
+async def test_research_agent_pasted_text_fallback_skips_blocked_url():
+    fetched_urls: List[str] = []
+
+    def handler(r: httpx.Request) -> httpx.Response:
+        fetched_urls.append(str(r.url))
+        return httpx.Response(403, text="Blocked")
+
+    mock_llm = MockLLMProvider(
+        response_text=json.dumps(
+            {
+                "company_name": "PastedCo",
+                "industry": "FinTech",
+                "products_or_services": ["Treasury Automation"],
+                "apparent_company_size_signals": "250 employees, Series B",
+            }
+        )
+    )
+    agent = ResearchAgent(
+        llm_provider=mock_llm,
+        http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler)),
+    )
+
+    inp = ResearchInput(
+        company_name="PastedCo",
+        url="https://blocked-site.example.com",
+        pasted_text="PastedCo provides automated corporate treasury software for 250-person Series B startups.",
+    )
+    result = await agent.run(inp)
+
+    assert fetched_urls == []
+    assert result.errors == []
+    assert result.error_code is None
+    assert any(ctx.startswith("[User-provided text]:") for ctx in result.raw_context_used)
+    assert "[User-provided text]:" in (mock_llm.last_prompt or "")
+

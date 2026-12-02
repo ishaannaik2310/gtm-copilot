@@ -238,10 +238,13 @@ export default function Home() {
   // Brief inputs
   const [companyName, setCompanyName] = useState("Notion");
   const [url, setUrl] = useState("https://www.notion.so");
+  const [pastedText, setPastedText] = useState("");
+  const [showPasteFallback, setShowPasteFallback] = useState(false);
   const [isLoadingBrief, setIsLoadingBrief] = useState(false);
   const [activeStageIndex, setActiveStageIndex] = useState(0);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
 
   // Outreach inputs (empty by default; placeholder shown until typed)
   const [contactName, setContactName] = useState("");
@@ -370,10 +373,43 @@ export default function Home() {
 
   /* ---- Handlers ---- */
 
+  const FETCH_FALLBACK_ERROR_CODES = new Set([
+    "blocked_url",
+    "http_403_blocked",
+    "http_404_not_found",
+    "http_error",
+    "timeout",
+    "too_little_content",
+    "not_html",
+    "robots_disallowed",
+    "dns_failure",
+    "response_too_large",
+    "fetch_error",
+  ]);
+
+  const shouldOfferPasteFallback = (code: string | null, msg: string | null): boolean => {
+    if (code && FETCH_FALLBACK_ERROR_CODES.has(code)) return true;
+    if (!msg) return false;
+    const lower = msg.toLowerCase();
+    return (
+      lower.includes("too little readable content") ||
+      lower.includes("403 forbidden") ||
+      lower.includes("blocking") ||
+      lower.includes("timed out") ||
+      lower.includes("robots.txt") ||
+      lower.includes("resolve domain") ||
+      lower.includes("expected html") ||
+      lower.includes("blocked")
+    );
+  };
+
   const handleLoadExample = (exampleId: string) => {
     const example = STATIC_EXAMPLES.find((e) => e.id === exampleId);
     if (!example) return;
     setError(null);
+    setErrorCode(null);
+    setShowPasteFallback(false);
+    setPastedText("");
     setIsLoadingBrief(false);
     setIsLoadingOutreach(false);
     setCompanyName(example.name);
@@ -387,15 +423,19 @@ export default function Home() {
     }
   };
 
-  const handleGenerateBrief = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
+  const submitBriefRequest = async (explicitPastedText?: string) => {
     const trimmedName = companyName.trim();
     const trimmedUrl = url.trim();
-    if (!trimmedName && !trimmedUrl) {
-      setError("Provide a company name or URL to begin.");
+    const trimmedPasted = (explicitPastedText ?? "").trim();
+
+    if (!trimmedName && !trimmedUrl && !trimmedPasted) {
+      setError("Provide a company name, URL, or pasted text to begin.");
+      setErrorCode("invalid_input");
       return;
     }
+
     setError(null);
+    setErrorCode(null);
     setSelectedExampleMetadata(null);
     setBriefResult(null);
     setOutreachResult(null);
@@ -415,10 +455,12 @@ export default function Home() {
         body: JSON.stringify({
           company_name: trimmedName || undefined,
           url: trimmedUrl || undefined,
+          pasted_text: trimmedPasted || undefined,
         }),
       });
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
+        const code = typeof errorData.error_code === "string" ? errorData.error_code : null;
         let message = `HTTP ${response.status}: ${response.statusText}`;
         if (typeof errorData.detail === "string" && errorData.detail.trim()) {
           message = errorData.detail.trim();
@@ -427,10 +469,16 @@ export default function Home() {
         } else if (typeof errorData.message === "string" && errorData.message.trim()) {
           message = errorData.message.trim();
         }
-        throw new Error(message);
+        setErrorCode(code);
+        setError(message);
+        if (shouldOfferPasteFallback(code, message)) {
+          setShowPasteFallback(true);
+        }
+        return;
       }
       const data: FactCheckedBrief = await response.json();
       setBriefResult(data);
+      setShowPasteFallback(false);
       // Explicitly reset all outreach state so the newly researched company starts completely fresh
       setOutreachResult(null);
       setContactName("");
@@ -441,10 +489,19 @@ export default function Home() {
       if (data.fact_checks.length > 0) setSelectedClaim(data.fact_checks[0]);
     } catch (err: any) {
       console.error("API error (/api/brief):", err);
-      setError(formatApiErrorMessage(err, "/api/brief"));
+      const formatted = formatApiErrorMessage(err, "/api/brief");
+      setError(formatted);
+      if (shouldOfferPasteFallback(null, formatted)) {
+        setShowPasteFallback(true);
+      }
     } finally {
       setIsLoadingBrief(false);
     }
+  };
+
+  const handleGenerateBrief = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    await submitBriefRequest(showPasteFallback && pastedText.trim() ? pastedText : undefined);
   };
 
   const handleGenerateOutreach = async () => {
@@ -705,7 +762,7 @@ export default function Home() {
                 <span className="text-fn-text-tertiary font-mono uppercase tracking-wider text-[11px]">Presets:</span>
                 <button
                   type="button"
-                  onClick={() => { setCompanyName("Notion"); setUrl("https://www.notion.so"); setError(null); }}
+                  onClick={() => { setCompanyName("Notion"); setUrl("https://www.notion.so"); setError(null); setErrorCode(null); setShowPasteFallback(false); setPastedText(""); }}
                   disabled={isLoadingBrief || isLoadingOutreach}
                   className="px-2 py-0.5 rounded bg-fn-elevated hover:bg-fn-border text-fn-text-secondary text-xs font-display transition-colors cursor-pointer"
                 >
@@ -713,11 +770,19 @@ export default function Home() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => { setCompanyName("GitHub"); setUrl("https://github.com"); setError(null); }}
+                  onClick={() => { setCompanyName("GitHub"); setUrl("https://github.com"); setError(null); setErrorCode(null); setShowPasteFallback(false); setPastedText(""); }}
                   disabled={isLoadingBrief || isLoadingOutreach}
                   className="px-2 py-0.5 rounded bg-fn-elevated hover:bg-fn-border text-fn-text-secondary text-xs font-display transition-colors cursor-pointer"
                 >
                   GitHub
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowPasteFallback((prev) => !prev)}
+                  disabled={isLoadingBrief || isLoadingOutreach}
+                  className="px-2 py-0.5 rounded bg-fn-elevated hover:bg-fn-border text-fn-text-tertiary hover:text-fn-text-secondary text-xs font-display transition-colors cursor-pointer"
+                >
+                  {showPasteFallback ? "Hide paste box" : "Paste text instead"}
                 </button>
               </div>
 
@@ -750,10 +815,59 @@ export default function Home() {
           <div className="mb-8 p-4 rounded-lg border-l-2 border-fn-proof bg-fn-surface border border-fn-border animate-fade-in-up">
             <div className="flex items-start gap-3">
               <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-fn-flagged" />
-              <div>
-                <span className="font-display font-semibold text-xs text-fn-flagged block">Pipeline Diagnostics</span>
+              <div className="flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-display font-semibold text-xs text-fn-flagged">Website &amp; Research Diagnostics</span>
+                  {errorCode && (
+                    <span className="px-2 py-0.5 rounded bg-rose-950/60 border border-rose-800/50 font-mono text-[10px] text-rose-300">
+                      {errorCode}
+                    </span>
+                  )}
+                </div>
                 <p className="mt-1 text-fn-text-secondary whitespace-pre-line font-mono text-[11px] leading-relaxed">{error}</p>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* ── Paste About Text Fallback ───────────────── */}
+        {showPasteFallback && !isLoadingBrief && (
+          <div className="mb-8 p-5 rounded-xl bg-fn-surface border border-fn-border animate-fade-in-up">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <label
+                htmlFor="paste-about-text"
+                className="text-xs font-mono font-semibold text-fn-proof uppercase tracking-wider flex items-center gap-1.5"
+              >
+                <FileText className="w-3.5 h-3.5" /> Paste the company&apos;s About text instead
+              </label>
+              <span className="text-[10px] font-mono text-fn-text-tertiary">
+                Used as [User-provided text] for extraction &amp; claim audit
+              </span>
+            </div>
+            <textarea
+              id="paste-about-text"
+              rows={5}
+              value={pastedText}
+              onChange={(e) => setPastedText(e.target.value)}
+              placeholder="Paste the company's About page, product overview, or press release text here..."
+              className="w-full p-3 rounded-lg bg-fn-void border border-fn-border text-fn-text-primary placeholder-fn-text-tertiary text-xs font-display leading-relaxed focus:outline-none focus:border-fn-proof/50"
+            />
+            <div className="mt-3 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => { setShowPasteFallback(false); setPastedText(""); }}
+                className="px-3 py-1.5 rounded-lg bg-fn-elevated hover:bg-fn-border text-fn-text-secondary text-xs font-display cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => submitBriefRequest(pastedText)}
+                disabled={!pastedText.trim() || isLoadingBrief}
+                className="px-4 py-1.5 rounded-lg bg-fn-proof hover:bg-fn-proof-muted text-fn-void text-xs font-display font-bold flex items-center gap-1.5 disabled:opacity-40 cursor-pointer btn-tactile"
+              >
+                <Zap className="w-3.5 h-3.5" /> Analyze Pasted Text
+              </button>
             </div>
           </div>
         )}
@@ -852,8 +966,8 @@ export default function Home() {
                       </span>
                     </div>
                     {briefResult.brief.source_urls.length > 0 && (
-                      <div className="mt-2 flex items-center gap-2 text-xs font-mono text-fn-text-tertiary">
-                        <Globe className="w-3 h-3" />
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-mono text-fn-text-tertiary">
+                        <Globe className="w-3 h-3 shrink-0" />
                         {briefResult.brief.source_urls.map((u) => (
                           <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="hover:text-fn-proof underline flex items-center gap-1 transition-colors">
                             {u} <ExternalLink className="w-2.5 h-2.5" />

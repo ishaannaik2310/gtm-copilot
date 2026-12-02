@@ -375,3 +375,60 @@ async def test_orchestrator_deduplicates_playbook_chunks_in_fact_check_sources()
     )
 
 
+@pytest.mark.asyncio
+async def test_orchestrator_raises_pipeline_stage_error_with_code():
+    from gtm_copilot.orchestrator import PipelineStageError
+
+    failing_research_output = ResearchOutput(
+        company_name="WAFCorp",
+        source_urls=["https://waf.example.com"],
+        raw_context_used=[],
+        errors=["403 Forbidden: site blocks automated requests."],
+        error_code="http_403_blocked",
+    )
+    orchestrator = AccountBriefOrchestrator(
+        research_agent=MockResearchAgent(research_output=failing_research_output),
+        icp_agent=MockICPClassifierAgent(),
+        synthesis_agent=MockSynthesisAgent(),
+        fact_check_agent=MockFactCheckAgent(),
+    )
+
+    with pytest.raises(PipelineStageError) as exc_info:
+        await orchestrator.run(ResearchInput(company_name="WAFCorp", url="https://waf.example.com"))
+
+    assert exc_info.value.error_code == "http_403_blocked"
+    assert "403 Forbidden" in exc_info.value.user_message
+
+
+@pytest.mark.asyncio
+async def test_orchestrator_runs_pipeline_and_fact_checks_against_pasted_text():
+    pasted = "PasteCorp helps B2B SaaS teams automate enterprise compliance workflows."
+    pasted_output = ResearchOutput(
+        company_name="PasteCorp",
+        industry="Compliance SaaS",
+        products_or_services=["Compliance Engine"],
+        source_urls=[],
+        raw_context_used=[f"[User-provided text]:\n{pasted}"],
+    )
+    fact_check_agent = MockFactCheckAgent()
+    orchestrator = AccountBriefOrchestrator(
+        research_agent=MockResearchAgent(research_output=pasted_output),
+        icp_agent=MockICPClassifierAgent(),
+        synthesis_agent=MockSynthesisAgent(),
+        fact_check_agent=fact_check_agent,
+    )
+
+    result = await orchestrator.run(
+        ResearchInput(
+            company_name="PasteCorp",
+            url="https://blocked.example.com",
+            pasted_text=pasted,
+        )
+    )
+
+    assert result.brief.company_name == "PasteCorp"
+    assert fact_check_agent.last_source_context is not None
+    assert any(src.startswith("[User-provided text]:") for src in fact_check_agent.last_source_context)
+
+
+

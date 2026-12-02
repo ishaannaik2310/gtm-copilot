@@ -304,3 +304,51 @@ def test_api_exposes_skipped_batches_when_fact_check_partial():
     assert outreach_data["skipped_batches"] == 1
     assert outreach_data["overall_faithfulness_score"] == 0.5
 
+
+@pytest.mark.parametrize(
+    "error_code,message",
+    [
+        ("blocked_url", "Access to private, loopback, or metadata IP '127.0.0.1' is blocked."),
+        ("http_403_blocked", "403 Forbidden: access denied when fetching https://example.com."),
+        ("timeout", "Connection to https://example.com timed out after 10.0s."),
+        ("too_little_content", "This site returned too little readable content."),
+        ("not_html", "Expected HTML or text content, but returned 'application/pdf'."),
+        ("robots_disallowed", "Crawling additional pages is disallowed by robots.txt."),
+        ("dns_failure", "Could not resolve domain 'bad.invalid' (DNS lookup failed)."),
+    ],
+)
+def test_api_brief_returns_specific_error_code_and_message_without_generic_wrapper(error_code, message):
+    from gtm_copilot.orchestrator import PipelineStageError
+
+    app = create_app()
+    mock_orch = MockOrchestrator()
+
+    async def diagnosed_fail(input: ResearchInput) -> FactCheckedBrief:
+        raise PipelineStageError(error_code=error_code, message=message)
+
+    mock_orch.run = diagnosed_fail  # type: ignore[method-assign]
+    app.state.orchestrator = mock_orch
+    test_client = TestClient(app)
+
+    resp = test_client.post("/api/brief", json={"url": "https://example.com"})
+    assert resp.status_code == 422
+    body = resp.json()
+    assert body["error_code"] == error_code
+    assert body["detail"] == message
+    assert "Account brief generation failed" not in body["detail"]
+    assert "synthesis failed" not in body["detail"].lower()
+
+
+def test_api_brief_accepts_pasted_text_fallback(client):
+    payload = {
+        "company_name": "PasteCo",
+        "url": "https://blocked.example.com",
+        "pasted_text": "PasteCo provides collaborative security compliance tools.",
+    }
+    response = client.post("/api/brief", json=payload)
+    assert response.status_code == 200
+    mock_orch = client.app.state.orchestrator
+    assert mock_orch.last_input is not None
+    assert mock_orch.last_input.pasted_text == "PasteCo provides collaborative security compliance tools."
+
+

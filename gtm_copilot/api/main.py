@@ -9,6 +9,7 @@ import time
 import chromadb
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from gtm_copilot.config import GEMINI_API_KEY, log_gemini_key_status
@@ -22,7 +23,7 @@ from gtm_copilot.models import (
     OutreachInput,
     ResearchInput,
 )
-from gtm_copilot.orchestrator import AccountBriefOrchestrator
+from gtm_copilot.orchestrator import AccountBriefOrchestrator, PipelineStageError
 from gtm_copilot.retrieval.bm25_retriever import BM25Retriever
 from gtm_copilot.retrieval.hybrid_retriever import HybridRetriever
 from gtm_copilot.retrieval.reranker import Reranker
@@ -43,6 +44,10 @@ class BriefRequest(BaseModel):
         default=None,
         description="Target company homepage or website URL.",
         examples=["https://www.notion.so"],
+    )
+    pasted_text: Optional[str] = Field(
+        default=None,
+        description="Optional pasted company text used instead of web scraping when a site is blocked or JS-rendered.",
     )
 
 
@@ -185,12 +190,13 @@ def create_app() -> FastAPI:
         response_model=FactCheckedBrief,
         status_code=status.HTTP_200_OK,
     )
-    async def generate_brief(request: BriefRequest) -> FactCheckedBrief:
+    async def generate_brief(request: BriefRequest) -> Any:
         """Generate a fully researched, synthesized, and fact-checked account brief."""
         has_name = bool(request.company_name and request.company_name.strip())
         has_url = bool(request.url and request.url.strip())
+        has_pasted = bool(request.pasted_text and request.pasted_text.strip())
 
-        if not has_name and not has_url:
+        if not has_name and not has_url and not has_pasted:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="At least one of 'company_name' or 'url' must be provided.",
@@ -200,11 +206,12 @@ def create_app() -> FastAPI:
             research_input = ResearchInput(
                 company_name=request.company_name.strip() if request.company_name else None,
                 url=request.url.strip() if request.url else None,
+                pasted_text=request.pasted_text.strip() if request.pasted_text else None,
             )
         except ValueError as e:
-            raise HTTPException(
+            return JSONResponse(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=str(e),
+                content={"detail": str(e), "error_code": "invalid_input"},
             )
 
         orchestrator: Optional[AccountBriefOrchestrator] = getattr(application.state, "orchestrator", None)
@@ -214,6 +221,12 @@ def create_app() -> FastAPI:
         try:
             brief_result = await orchestrator.run(research_input)
             return brief_result
+        except PipelineStageError as e:
+            logger.warning("Website retrieval error [%s] in /api/brief: %s", e.error_code, e.user_message)
+            return JSONResponse(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                content={"detail": e.user_message, "error_code": e.error_code},
+            )
         except Exception as e:
             err_msg = str(e) or repr(e)
             logger.error("Pipeline failure in /api/brief: %s", err_msg)
