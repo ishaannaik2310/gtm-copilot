@@ -119,6 +119,7 @@ async def capture_brief(company_name: str, url: str, slug: str, output_dir: Opti
             "company_name": company_name,
             "url": url,
         },
+        "source_context": orchestrator.last_source_context or [],
         **raw_dict,
     }
 

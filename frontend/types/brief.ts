@@ -65,6 +65,7 @@ export interface FactCheckedBrief {
   fact_checks: FactCheckResult[];
   overall_faithfulness_score: number;
   flagged_claims: string[];
+  skipped_batches?: number;
   metrics?: PipelineMetrics | null;
 }
 
@@ -94,6 +95,7 @@ export interface FactCheckedOutreach {
   fact_checks: FactCheckResult[];
   overall_faithfulness_score: number;
   flagged_claims: string[];
+  skipped_batches?: number;
   metrics?: PipelineMetrics | null;
 }
 

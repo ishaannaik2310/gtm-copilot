@@ -1,6 +1,6 @@
 """Fact-Check Agent for auditing and verifying Account Brief and Outreach claims against source evidence."""
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 import asyncio
 import logging
 import re
@@ -222,10 +222,14 @@ Return ONLY valid JSON matching this schema:
 
     async def _audit_batch(
         self, batch_claims: List[str], source_context: List[str]
-    ) -> List[FactCheckResult]:
-        """Audit a single batch of up to 10 claims against source context."""
+    ) -> Tuple[List[FactCheckResult], bool]:
+        """Audit a single batch of up to 10 claims against source context.
+
+        Returns:
+            Tuple of (batch_results, was_skipped).
+        """
         if not batch_claims:
-            return []
+            return [], False
 
         prompt = self.build_prompt(claims=batch_claims, source_contexts=source_context)
 
@@ -288,9 +292,12 @@ Return ONLY valid JSON matching this schema:
                         )
                     )
 
-            return fact_checks
+            return fact_checks, False
 
         except Exception as e:
+            err_str = str(e)
+            if "429" in err_str or "quota" in err_str.lower():
+                raise
             logger.error("FactCheckAgent batch verification error: %r", e)
             return [
                 FactCheckResult(
@@ -301,14 +308,18 @@ Return ONLY valid JSON matching this schema:
                     confidence=0.5,
                 )
                 for c in batch_claims
-            ]
+            ], True
 
     async def _audit_claims(
         self, claims: List[str], source_context: List[str]
-    ) -> List[FactCheckResult]:
-        """Execute claim auditing concurrently in batches of up to 10 claims to minimize latency."""
+    ) -> Tuple[List[FactCheckResult], List[FactCheckResult], int]:
+        """Execute claim auditing concurrently in batches of up to 10 claims to minimize latency.
+
+        Returns:
+            Tuple of (all_results, verified_results, skipped_batches).
+        """
         if not claims:
-            return []
+            return [], [], 0
 
         BATCH_SIZE = 10
         batches = [claims[i : i + BATCH_SIZE] for i in range(0, len(claims), BATCH_SIZE)]
@@ -319,27 +330,47 @@ Return ONLY valid JSON matching this schema:
         )
 
         all_results: List[FactCheckResult] = []
-        for batch_res in batch_results_list:
+        verified_results: List[FactCheckResult] = []
+        skipped_batches = 0
+        for batch_res, was_skipped in batch_results_list:
             all_results.extend(batch_res)
+            if was_skipped:
+                skipped_batches += 1
+            else:
+                verified_results.extend(batch_res)
 
-        return all_results
+        return all_results, verified_results, skipped_batches
+
+    @staticmethod
+    def _summarize_audit(
+        verified_results: List[FactCheckResult],
+        skipped_batches: int,
+    ) -> Tuple[float, List[str]]:
+        """Compute faithfulness score across non-skipped claims and collect unsupported flags."""
+        if verified_results:
+            supported_count = sum(1 for fc in verified_results if fc.supported)
+            faithfulness_score = supported_count / len(verified_results)
+        elif skipped_batches > 0:
+            faithfulness_score = 0.0
+        else:
+            faithfulness_score = 1.0
+        flagged = [fc.claim for fc in verified_results if not fc.supported or fc.status == "unsupported"]
+        return round(faithfulness_score, 4), flagged
 
     async def run(
         self, brief: AccountBrief, source_context: List[str]
     ) -> FactCheckedBrief:
         """Run verification audit against an AccountBrief."""
         claims = self.extract_claims(brief)
-        fact_checks = await self._audit_claims(claims, source_context)
-
-        supported_count = sum(1 for fc in fact_checks if fc.supported)
-        faithfulness_score = (supported_count / len(fact_checks)) if fact_checks else 1.0
-        flagged = [fc.claim for fc in fact_checks if not fc.supported or fc.status == "unsupported"]
+        fact_checks, verified_results, skipped_batches = await self._audit_claims(claims, source_context)
+        faithfulness_score, flagged = self._summarize_audit(verified_results, skipped_batches)
 
         return FactCheckedBrief(
             brief=brief,
             fact_checks=fact_checks,
-            overall_faithfulness_score=round(faithfulness_score, 4),
+            overall_faithfulness_score=faithfulness_score,
             flagged_claims=flagged,
+            skipped_batches=skipped_batches,
         )
 
     async def run_outreach(
@@ -347,15 +378,13 @@ Return ONLY valid JSON matching this schema:
     ) -> FactCheckedOutreach:
         """Run verification audit against an OutreachOutput sequence."""
         claims = self.extract_outreach_claims(outreach)
-        fact_checks = await self._audit_claims(claims, source_context)
-
-        supported_count = sum(1 for fc in fact_checks if fc.supported)
-        faithfulness_score = (supported_count / len(fact_checks)) if fact_checks else 1.0
-        flagged = [fc.claim for fc in fact_checks if not fc.supported or fc.status == "unsupported"]
+        fact_checks, verified_results, skipped_batches = await self._audit_claims(claims, source_context)
+        faithfulness_score, flagged = self._summarize_audit(verified_results, skipped_batches)
 
         return FactCheckedOutreach(
             outreach=outreach,
             fact_checks=fact_checks,
-            overall_faithfulness_score=round(faithfulness_score, 4),
+            overall_faithfulness_score=faithfulness_score,
             flagged_claims=flagged,
+            skipped_batches=skipped_batches,
         )

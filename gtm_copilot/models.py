@@ -296,6 +296,11 @@ class FactCheckedBrief(BaseModel):
         default_factory=list,
         description="List of claims that failed fact-checking (unsupported or hallucinated).",
     )
+    skipped_batches: int = Field(
+        default=0,
+        ge=0,
+        description="Number of fact-check verification batches that failed and were skipped.",
+    )
     metrics: Optional[PipelineMetrics] = Field(
         default=None,
         description="Pipeline performance observability metrics (latency, tokens, cost).",
@@ -399,6 +404,11 @@ class FactCheckedOutreach(BaseModel):
     flagged_claims: List[str] = Field(
         default_factory=list,
         description="List of claims in the outreach that failed fact-checking (unsupported/hallucinated).",
+    )
+    skipped_batches: int = Field(
+        default=0,
+        ge=0,
+        description="Number of fact-check verification batches that failed and were skipped.",
     )
     metrics: Optional[PipelineMetrics] = Field(
         default=None,

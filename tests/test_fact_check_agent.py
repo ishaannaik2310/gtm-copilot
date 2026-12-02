@@ -357,3 +357,79 @@ async def test_fact_check_claim_restating_icp_label_supported_by_icp_source():
     assert result.fact_checks[0].supported is True
 
 
+@pytest.mark.asyncio
+async def test_fact_check_partial_skipped_batch_exposes_count_and_partial_score():
+    products = [f"Product {i}" for i in range(1, 13)]
+    brief = AccountBrief(
+        company_name="BatchCo",
+        industry="SaaS",
+        icp_classification=ICPClassification(
+            fit_score=0.8,
+            fit_label="strong_fit",
+            rationale="Good.",
+            matched_criteria=[],
+            mismatched_criteria=[],
+        ),
+        executive_summary="",
+        key_products_or_services=products,
+        likely_pain_points=[],
+        suggested_talk_tracks=[],
+        objection_handling_notes=[],
+        source_urls=[],
+    )
+
+    class PartialFailureLLMProvider(LLMProvider):
+        def __init__(self):
+            self.calls = 0
+
+        async def complete(self, prompt: str, system: Optional[str] = None, **kwargs: Any) -> str:
+            self.calls += 1
+            if self.calls == 1:
+                verifications = []
+                for idx in range(1, 11):
+                    claim = f"BatchCo offers or provides: Product {idx}"
+                    supported = idx <= 8
+                    verifications.append(
+                        {
+                            "claim": claim,
+                            "status": "directly_supported" if supported else "unsupported",
+                            "supported": supported,
+                            "supporting_evidence": "Source evidence." if supported else "Missing.",
+                            "confidence": 0.95,
+                        }
+                    )
+                return json.dumps({"verifications": verifications})
+            raise RuntimeError("ReadError('')")
+
+    agent = FactCheckAgent(llm_provider=PartialFailureLLMProvider())
+    result = await agent.run(brief=brief, source_context=["BatchCo offers Products 1-8."])
+
+    assert result.skipped_batches == 1
+    assert len(result.fact_checks) == 12
+    assert result.overall_faithfulness_score == 0.8
+    assert len(result.flagged_claims) == 2
+    assert any("Automated verification skipped" in (fc.supporting_evidence or "") for fc in result.fact_checks)
+
+
+@pytest.mark.asyncio
+async def test_fact_check_all_batches_skipped_gives_zero_score(sample_brief):
+    agent = FactCheckAgent(llm_provider=MockFailingLLMProvider())
+    result = await agent.run(brief=sample_brief, source_context=["Context"])
+
+    assert result.skipped_batches == 1
+    assert result.overall_faithfulness_score == 0.0
+    assert result.flagged_claims == []
+
+
+@pytest.mark.asyncio
+async def test_fact_check_429_propagates_without_skipping(sample_brief):
+    class QuotaErrorLLMProvider(LLMProvider):
+        async def complete(self, prompt: str, system: Optional[str] = None, **kwargs: Any) -> str:
+            raise RuntimeError("Gemini API request failed (429): daily quota exceeded")
+
+    agent = FactCheckAgent(llm_provider=QuotaErrorLLMProvider())
+    with pytest.raises(RuntimeError, match="429"):
+        await agent.run(brief=sample_brief, source_context=["Context"])
+
+
+

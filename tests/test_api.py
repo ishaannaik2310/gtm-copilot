@@ -269,3 +269,38 @@ def test_generate_outreach_orchestrator_failure():
     response = failing_client.post("/api/outreach", json={"account_brief": sample_brief})
     assert response.status_code == 500
     assert "Outreach generation failed" in response.json()["detail"]
+
+
+def test_api_exposes_skipped_batches_when_fact_check_partial():
+    app = create_app()
+    mock_orch = MockOrchestrator()
+
+    async def partial_run(input: ResearchInput) -> FactCheckedBrief:
+        base = await MockOrchestrator.run(mock_orch, input)
+        base.skipped_batches = 2
+        base.overall_faithfulness_score = 0.75
+        return base
+
+    async def partial_outreach(input: OutreachInput) -> FactCheckedOutreach:
+        base = await MockOrchestrator.generate_outreach(mock_orch, input)
+        base.skipped_batches = 1
+        base.overall_faithfulness_score = 0.5
+        return base
+
+    mock_orch.run = partial_run  # type: ignore[method-assign]
+    mock_orch.generate_outreach = partial_outreach  # type: ignore[method-assign]
+    app.state.orchestrator = mock_orch
+    test_client = TestClient(app)
+
+    brief_resp = test_client.post("/api/brief", json={"company_name": "Notion"})
+    assert brief_resp.status_code == 200
+    brief_data = brief_resp.json()
+    assert brief_data["skipped_batches"] == 2
+    assert brief_data["overall_faithfulness_score"] == 0.75
+
+    outreach_resp = test_client.post("/api/outreach", json={"account_brief": brief_data["brief"]})
+    assert outreach_resp.status_code == 200
+    outreach_data = outreach_resp.json()
+    assert outreach_data["skipped_batches"] == 1
+    assert outreach_data["overall_faithfulness_score"] == 0.5
+

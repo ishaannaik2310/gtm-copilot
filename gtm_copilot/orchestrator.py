@@ -1,7 +1,7 @@
 """Orchestrator coordinating the end-to-end Account Brief and Outreach generation pipelines."""
 
 import asyncio
-from typing import Optional
+from typing import List, Optional
 import logging
 
 from gtm_copilot.agents.fact_check_agent import FactCheckAgent
@@ -82,6 +82,7 @@ class AccountBriefOrchestrator:
             hybrid_retriever=hybrid_retriever,
             reranker=reranker,
         )
+        self.last_source_context: Optional[List[str]] = None
 
     @staticmethod
     def _aggregate_metrics(all_calls: list[AgentCallMetrics]) -> PipelineMetrics:
@@ -192,6 +193,7 @@ class AccountBriefOrchestrator:
             f"- mismatched_criteria: {', '.join(icp_classification.mismatched_criteria) if icp_classification.mismatched_criteria else 'None'}"
         )
         combined_sources.append(icp_source_entry)
+        self.last_source_context = list(combined_sources)
 
         fact_checked_brief = await self.fact_check_agent.run(
             brief=account_brief,

@@ -55,8 +55,8 @@ Claims are cheap. Here's what the system actually caught while I built it:
 
 | Company | Model | modelVersion | fit_label | fit_score | Faithfulness | Generated at |
 |---|---|---|---|---|---|---|
-| GitHub | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `poor_fit` | 0.2 | 100.0% | `2026-12-02T09:39:02.420005+00:00` |
-| Notion | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `possible_fit` | 0.5 | 90.0% | `2026-12-02T09:37:51.624450+00:00` |
+| GitHub | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `poor_fit` | 0.1 | 84.6% | `2026-12-02T09:59:23.797856+00:00` |
+| Notion | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | `possible_fit` | 0.5 | 100.0% | `2026-12-02T09:58:41.818339+00:00` |
 
 Ask it about a famous company and it won't flatter you. It scores accounts strictly against the sample playbook criteria and shows every flagged claim.
 

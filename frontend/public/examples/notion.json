@@ -1,44 +1,50 @@
 {
   "_metadata": {
-    "generated_at": "2026-12-02T09:37:51.624450+00:00",
+    "generated_at": "2026-12-02T09:58:41.818339+00:00",
     "model": "gemini-3.5-flash-lite",
     "modelVersion": "gemini-3.5-flash-lite",
-    "git_commit": "1dd3b17dc8e229f5b751c32aec8142f943326ab4",
-    "faithfulness_score": 0.9,
+    "git_commit": "2215d5158db57c810c8d137157a2d625742a5749",
+    "faithfulness_score": 1.0,
     "company_name": "Notion",
     "url": "https://www.notion.so"
   },
+  "source_context": [
+    "[Web Content from https://www.notion.so]:\nTitle: A shared brain for your team and agents | Notion\nDescription: Notion is where your company\u2019s knowledge and context lives so your team and agents can get more done, faster.\nA shared brain for your team and agents | Notion Product How to Enterprise Resources Notion for Enterprise Small businesses Startups Developers Discover What's New Customer stories Webinars Templates Consultants Blog Learn Academy Product tours Help Center New: Agent can build forms. See what\u2019s new Download the Notion app Pricing Request a demo Download Try Notion Try Notion Request a demo Log in Log in A shared brain for your team and agents. Notion turns your team\u2019s knowledge into the context your AI is missing. Get Notion free Request a demo New page New page It all starts with an idea\u2026 Finder Safari Notion ChatGPT Grok Bot Notion knows what your agents don\u2019t. Bring all your context together With docs, projects, meetings, and tools together, your team and agents work off the same info. Make any agent smarter ChatGPT, Claude, Cursor\u2026 they all share your context. Switch agents without starting over. More control, lower cost With Notion MCP, you decide what agents can and can\u2019t do. All while spending up to 91% fewer tokens. All your context, in one place. Know what everyone knows Never wonder where you saw that stat. Your team\u2019s knowledge is just a search away. Do the work once Stop re-explaining old decisions and re-researching what the company already knows. Have more \u201caha!\u201d moments Three customers asked for the same thing, in three different places. Now you\u2019ll know. Slack 23,802 messages Jira 1,100 issues Zendesk 5,622 tickets Salesforce 942 deals Ramp 11,032 transactions Company OS Engineering Tasks Sales Customer Support Finance and hundreds more The smartest teams already work this way. How they work Join the new way of working. Get Notion free Request a demo We shape our tools, and thereafter our tools shape us. Marshall McLuhan Product Features What's New Notion AI Pricing Request a demo Download Explore more Resources Customer stories Connections Marketplace Help Center Academy Community Company About us Careers Security Status Terms & privacy Your privacy rights Notion for Enterprise Small businesses Startups Developers Explore more English (US) English (US) Bahasa Indonesia Dansk Deutsch English (UK) Espa\u00f1ol (Espa\u00f1a) Espa\u00f1ol (Latinoam\u00e9rica) Fran\u00e7ais (France) Italiano Nederlands Norsk Portugu\u00eas (Brasil) Suomi Svenska Ti\u1ebfng Vi\u1ec7t \u05e2\u05d1\u05e8\u05d9\u05ea \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22 \ud55c\uad6d\uc5b4 \u65e5\u672c\u8a9e \u7b80\u4f53\u4e2d\u6587 \u7e41\u9ad4\u4e2d\u6587 Cookie settings \u00a9 2026 Notion Labs, Inc.",
+    "[Internal Knowledge Base]:\n# B2B Enterprise SaaS Sales Playbook > **Note:** This is a fictional sample playbook created for demonstration and RAG grounding purposes. It does not represent a live commercial product's compliance certifications, security guarantees, or production sales collateral. ## 1. Ideal Customer Profile (ICP) Criteria - **Target Company Stage**: Series B to Series D high-growth B2B SaaS organizations. - **Company Size**: 100 - 1,000 employees; Annual Recurring Revenue (ARR) between $10M - $100M. - **Geographic Focus**: North America and EMEA. - **Key Industries**: Enterprise Software, DevOps tooling, FinTech, Data Infrastructure. - **Technology Stack Signals**: Modern data stack (Snowflake, Databricks, BigQuery), Salesforce/HubSpot CRM, Kubernetes, AWS/GCP cloud environments. --- ## 2. Target Personas & Buying Committee - **Economic Buyer**: VP of Revenue Operations / Chief Revenue Officer (CRO). - *Core Goals*: Pipeline predictability, rep ramp speed, eliminating manual administrative research. - **Champion / Primary User**: Director of Sales Enablement or Enterprise Account Executive (AE). - *Core Goals*: Reducing pre-call research time from 45 minutes to 3 minutes, higher conversion rates on first meetings. - **Technical Influencer**: VP of Engineering or Platform Lead. - *Core Goals*: Transparent source citations, reliable audit trails on generated claims, and clean integration with existing GTM workflows. --- ## 3. Value Propositions 1. **Accelerated Time-to-Insight**: Automatically compiles structured account dossiers from company website content and internal playbook guidelines. 2. **Context-Aware Sales Plays**: Dynamically matches prospect pain points with internal playbook battlecards and talk tracks. 3. **Fact-Checked Verification**: Every generated claim is audited against retrieved web sources or internal playbooks and assigned a clear verification label to highlight potential hallucinations. --- ## 4. Objection Handling & Battlecards ### Objection: \"Our reps already use LinkedIn Sales Navigator and manual Google searches.\" - **Response**: \"Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain",
+    "[Internal Knowledge Base]:\n--- ## 4. Objection Handling & Battlecards ### Objection: \"Our reps already use LinkedIn Sales Navigator and manual Google searches.\" - **Response**: \"Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain points directly to your playbook value props. Our tool condenses 45 minutes of manual context gathering into an actionable brief with source citations.\" ### Objection: \"AI tools often hallucinate facts that embarrass reps on calls.\" - **Response**: \"Our pipeline uses an LLM-based claim audit step that cross-references every factual assertion against indexed source documents before scoring overall faithfulness and flagging unsupported claims.\"",
+    "[Internal Knowledge Base]:\n# Target Account Dossier: CloudScale Data Inc.\n\n## Overview\n- **Company Name**: CloudScale Data Inc.\n- **Domain**: `cloudscaledata.io`\n- **Headquarters**: San Francisco, CA\n- **Founded**: 2021\n- **Funding Stage**: Series B ($42M raised, led by Sequoia & Index Ventures)\n- **Headcount**: ~220 employees (35% engineering, 40% sales & customer success)\n- **Industry**: Cloud Infrastructure & Real-Time Analytics\n\n---\n\n## Business & Product Summary\nCloudScale Data provides real-time streaming analytics and automated observability for multi-cloud Kubernetes clusters. Their platform is deployed by mid-market and enterprise engineering teams to diagnose performance regressions and optimize cloud spending across AWS and Azure.\n\n---\n\n## Current Technology Stack\n- **CRM**: Salesforce Enterprise\n- **Sales Engagement**: Outreach.io, ZoomInfo, LinkedIn Sales Navigator\n- **Data & BI**: Snowflake, Fivetran, Looker\n- **Cloud & DevOps**: AWS, Google Cloud, Docker, Kubernetes, Terraform\n\n---\n\n## Recent Key Developments\n- **May 2026**: Announced expansion into EMEA market with new office in London.\n- **July 2026**: Hired new VP of Sales (ex-Datadog) to scale enterprise outbound motion.\n- **August 2026**: Launched an enterprise governance and compliance tier targeting regulated FinTech clients.\n\n---\n\n## Known Pain Points & Opportunities\n- Outbound sales team recently doubled from 12 to 28 SDRs/AEs, leading to inconsistent account research quality.\n- High variance in initial discovery call qualification rates across newer reps.\n- Need for automated, verified account intelligence to support the new enterprise FinTech vertical expansion.",
+    "[Pipeline ICP classification result \u2014 model-generated by this pipeline, not external evidence]\n- fit_label: possible_fit\n- fit_score: 0.5\n- rationale: Notion operates within the Enterprise Software & Knowledge Management industry, aligning with the target B2B Enterprise SaaS vertical. However, exact company size, employee count, ARR, and stage signals are not specified in the provided research signals, and their tech stack (ChatGPT, Claude, Cursor, Slack, Jira, Zendesk, Salesforce, Ramp) only partially overlaps with the playbook's specific technology stack signals (Salesforce/HubSpot CRM, while missing modern data stack or cloud environment specifics).\n- matched_criteria: Industry / Vertical: Enterprise Software (B2B SaaS)\n- mismatched_criteria: Company Size & Stage: Unspecified in research signals (playbook requires 100-1,000 employees, $10M-$100M ARR, Series B to D), Technology Stack Signals: Missing explicit mention of modern data stack (Snowflake, Databricks, BigQuery) or Kubernetes/AWS/GCP environments"
+  ],
   "brief": {
     "company_name": "Notion",
-    "industry": "Enterprise Software & Collaboration Tools",
+    "industry": "Enterprise Software & Knowledge Management",
     "icp_classification": {
       "fit_score": 0.5,
       "fit_label": "possible_fit",
-      "rationale": "Notion strongly aligns with the target industry (Enterprise Software) and utilizes relevant modern tech stack tools mentioned in the playbook (Salesforce, Slack). However, exact size and stage signals (headcount, ARR, and funding series) are not detailed in the provided company research signals, leaving company size and stage unverified.",
+      "rationale": "Notion operates within the Enterprise Software & Knowledge Management industry, aligning with the target B2B Enterprise SaaS vertical. However, exact company size, employee count, ARR, and stage signals are not specified in the provided research signals, and their tech stack (ChatGPT, Claude, Cursor, Slack, Jira, Zendesk, Salesforce, Ramp) only partially overlaps with the playbook's specific technology stack signals (Salesforce/HubSpot CRM, while missing modern data stack or cloud environment specifics).",
       "matched_criteria": [
-        "Industry: Enterprise Software & Collaboration Tools"
+        "Industry / Vertical: Enterprise Software (B2B SaaS)"
       ],
       "mismatched_criteria": [
-        "Company Size / Stage: Exact headcount (100 - 1,000 employees) and ARR ($10M - $100M) / Series B-D stage not specified in signals"
+        "Company Size & Stage: Unspecified in research signals (playbook requires 100-1,000 employees, $10M-$100M ARR, Series B to D)",
+        "Technology Stack Signals: Missing explicit mention of modern data stack (Snowflake, Databricks, BigQuery) or Kubernetes/AWS/GCP environments"
       ]
     },
-    "executive_summary": "Notion is a global enterprise software and collaboration provider offering a shared workspace for documents, projects, meetings, and AI-driven tools. With a modern tech stack and expanded enterprise capabilities like Notion AI and MCP, they represent a possible fit for our sales intelligence solutions despite unverified exact headcount and ARR figures.",
+    "executive_summary": "Notion is a prominent enterprise software and knowledge management provider offering a collaborative shared workspace, advanced AI integrations, and custom agent builders. As an organization operating in the high-demand productivity and enterprise software vertical, they represent a possible fit for our B2B Enterprise SaaS sales motion. Engaging Notion requires tailoring our outreach to address the operational and scale complexities typical of fast-growing knowledge management and AI platform providers.",
     "key_products_or_services": [
-      "Notion (shared workspace for docs, projects, meetings, and tools)",
+      "Notion (shared brain / team knowledge base)",
       "Notion AI",
       "Notion MCP",
-      "Notion for Enterprise",
-      "Agent form-building capability"
+      "Company OS"
     ],
     "likely_pain_points": [
-      "Managing information sprawl and maintaining context across a complex ecosystem of multiple integrated tools like Slack, Jira, Salesforce, and Zendesk.",
-      "Scaling enterprise knowledge management and collaborative documentation efficiently across a fast-growing global multi-language customer base.",
-      "Ensuring data governance, transparent audit trails, and high reliability when deploying advanced AI features like Notion AI and automated agent form-builders."
+      "Managing the exponential expansion of enterprise knowledge silos and cross-app collaboration sprawl as their internal team and product surface area scale.",
+      "Ensuring seamless integration and data synchronization across disparate enterprise tools (such as Jira, Zendesk, Salesforce, and Ramp) used by distributed teams.",
+      "Maintaining high accuracy, context retention, and strict output verification when deploying rapidly evolving AI-driven features like automated form-building agents and Notion AI."
     ],
     "suggested_talk_tracks": [
-      "Accelerated Time-to-Insight: Streamline your account research workflow by automatically compiling structured account dossiers from company website content and internal playbook guidelines, cutting pre-call research time from 45 minutes to 3 minutes.",
-      "Context-Aware Sales Plays: Dynamically match prospect pain points with internal playbook battlecards and talk tracks to drive higher conversion rates on first meetings.",
-      "Fact-Checked Verification: Ensure absolute reliability in your GTM workflows by auditing every generated claim against retrieved web sources and assigning clear verification labels to highlight potential hallucinations."
+      "Accelerating Time-to-Insight: 'We know how critical fast context gathering is for high-growth enterprise software teams. Our platform automatically compiles structured account dossiers from company web content and internal playbook guidelines, reducing manual pre-task research drastically.'",
+      "Context-Aware Sales Plays: 'By dynamically matching prospect pain points with internal playbook battlecards and talk tracks, your revenue teams can instantly align messaging without digging through disconnected silos or manual notes.'"
     ],
     "objection_handling_notes": [
       "Objection: 'Our reps already use LinkedIn Sales Navigator and manual Google searches.' -> Response: 'Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain points directly to your playbook value props. Our tool condenses 45 minutes of manual context gathering into an actionable brief with source citations.'",
@@ -50,123 +56,122 @@
   },
   "fact_checks": [
     {
-      "claim": "Notion is a global enterprise software and collaboration provider offering a shared workspace for documents, projects, meetings, and AI-driven tools.",
+      "claim": "Notion is a prominent enterprise software and knowledge management provider offering a collaborative shared workspace, advanced AI integrations, and custom agent builders.",
       "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Derived from source text: 'Notion is where your company\u2019s knowledge and context lives so your team and agents can get more done, faster', 'With docs, projects, meetings, and tools together', and references to 'Notion AI' and 'agents'.",
+      "supporting_evidence": "Derived from source title/description ('A shared brain for your team and agents | Notion', 'Notion is where your company\u2019s knowledge and context lives so your team and agents can get more done, faster') and features ('Notion AI', 'Agent can build forms', 'Notion MCP').",
       "confidence": 0.9
     },
     {
-      "claim": "With a modern tech stack and expanded enterprise capabilities like Notion AI and MCP, they represent a possible fit for our sales intelligence solutions despite unverified exact headcount and ARR figures.",
+      "claim": "As an organization operating in the high-demand productivity and enterprise software vertical, they represent a possible fit for our B2B Enterprise SaaS sales motion.",
       "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Derived from the pipeline classification result: 'Notion strongly aligns with the target industry (Enterprise Software) and utilizes relevant modern tech stack tools mentioned in the playbook (Salesforce, Slack). However, exact size and stage signals... are not detailed... fit_label: possible_fit', combined with website mentions of 'Notion AI' and 'Notion MCP'.",
+      "supporting_evidence": "Derived from pipeline classification result: 'fit_label: possible_fit', 'Notion operates within the Enterprise Software & Knowledge Management industry, aligning with the target B2B Enterprise SaaS vertical.'",
       "confidence": 0.95
     },
     {
-      "claim": "Notion offers or provides: Notion (shared workspace for docs, projects, meetings, and tools)",
+      "claim": "Engaging Notion requires tailoring our outreach to address the operational and scale complexities typical of fast-growing knowledge management and AI platform providers.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Derived from the ICP criteria and Notion's positioning as a knowledge base and agent platform ('shared brain for your team and agents').",
+      "confidence": 0.85
+    },
+    {
+      "claim": "Notion offers or provides: Notion (shared brain / team knowledge base)",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text: 'Notion is where your company\u2019s knowledge and context lives...' and 'With docs, projects, meetings, and tools together, your team and agents work off the same info.'",
+      "supporting_evidence": "Source text states: 'A shared brain for your team and agents | Notion', 'Notion is where your company\u2019s knowledge and context lives'",
       "confidence": 1.0
     },
     {
       "claim": "Notion offers or provides: Notion AI",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text: 'Notion AI' (listed under Product Features / navigation).",
+      "supporting_evidence": "Source text states: 'Product Features What's New Notion AI'",
       "confidence": 1.0
     },
     {
       "claim": "Notion offers or provides: Notion MCP",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text: 'With Notion MCP, you decide what agents can and can\u2019t do.'",
+      "supporting_evidence": "Source text states: 'With Notion MCP, you decide what agents can and can\u2019t do.'",
       "confidence": 1.0
     },
     {
-      "claim": "Notion offers or provides: Notion for Enterprise",
+      "claim": "Notion offers or provides: Company OS",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text: 'Notion for Enterprise' (listed under Product navigation).",
+      "supporting_evidence": "Source text states: 'Company OS Engineering Tasks Sales Customer Support Finance and hundreds more'",
       "confidence": 1.0
     },
     {
-      "claim": "Notion offers or provides: Agent form-building capability",
-      "status": "directly_supported",
-      "supported": true,
-      "supporting_evidence": "Source text: 'New: Agent can build forms. See what\u2019s new'",
-      "confidence": 1.0
-    },
-    {
-      "claim": "Pain point or challenge: Managing information sprawl and maintaining context across a complex ecosystem of multiple integrated tools like Slack, Jira, Salesforce, and Zendesk.",
+      "claim": "Pain point or challenge: Managing the exponential expansion of enterprise knowledge silos and cross-app collaboration sprawl as their internal team and product surface area scale.",
       "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Derived from source text listing integrated apps and usage volumes: 'Slack 23,802 messages Jira 1,100 issues Zendesk 5,622 tickets Salesforce 942 deals Ramp 11,032 transactions' and 'Bring all your context together With docs, projects, meetings, and tools together'.",
-      "confidence": 0.9
-    },
-    {
-      "claim": "Pain point or challenge: Scaling enterprise knowledge management and collaborative documentation efficiently across a fast-growing global multi-language customer base.",
-      "status": "reasonable_inference",
-      "supported": true,
-      "supporting_evidence": "Derived from website footer showing multi-language options (Bahasa Indonesia, Dansk, Deutsch, Espa\u00f1ol, Fran\u00e7ais, etc.) and core value proposition ('Notion is where your company\u2019s knowledge and context lives').",
+      "supporting_evidence": "Derived from source text highlighting multi-app usage and knowledge scattering: 'Three customers asked for the same thing, in three different places. Now you\u2019ll know. Slack 23,802 messages Jira 1,100 issues Zendesk 5,622 tickets Salesforce 942 deals Ramp 11,032 transactions'.",
       "confidence": 0.85
     },
     {
-      "claim": "Pain point or challenge: Ensuring data governance, transparent audit trails, and high reliability when deploying advanced AI features like Notion AI and automated agent form-builders.",
-      "status": "unsupported",
-      "supported": false,
-      "supporting_evidence": "The source text mentions 'More control, lower cost With Notion MCP, you decide what agents can and can\u2019t do', but 'transparent audit trails' and 'data governance' specific to enterprise compliance tiers or challenges are not explicitly supported by the Notion website source text.",
-      "confidence": 0.4
+      "claim": "Pain point or challenge: Ensuring seamless integration and data synchronization across disparate enterprise tools (such as Jira, Zendesk, Salesforce, and Ramp) used by distributed teams.",
+      "status": "directly_supported",
+      "supported": true,
+      "supporting_evidence": "Source text lists: 'Slack 23,802 messages Jira 1,100 issues Zendesk 5,622 tickets Salesforce 942 deals Ramp 11,032 transactions ... and hundreds more'.",
+      "confidence": 0.95
+    },
+    {
+      "claim": "Pain point or challenge: Maintaining high accuracy, context retention, and strict output verification when deploying rapidly evolving AI-driven features like automated form-building agents and Notion AI.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Derived from source text mentioning AI features and agents: 'New: Agent can build forms', 'Notion knows what your agents don\u2019t. Bring all your context together... Make any agent smarter... With Notion MCP...'",
+      "confidence": 0.85
     }
   ],
-  "overall_faithfulness_score": 0.9,
-  "flagged_claims": [
-    "Pain point or challenge: Ensuring data governance, transparent audit trails, and high reliability when deploying advanced AI features like Notion AI and automated agent form-builders."
-  ],
+  "overall_faithfulness_score": 1.0,
+  "flagged_claims": [],
+  "skipped_batches": 0,
   "metrics": {
     "agent_calls": [
       {
         "agent_name": "ResearchAgent",
-        "latency_seconds": 1.3686784000001353,
+        "latency_seconds": 1.6980132999997295,
         "prompt_tokens": 1817,
-        "completion_tokens": 212,
+        "completion_tokens": 187,
         "thoughts_tokens": null,
-        "total_tokens": 2029,
-        "estimated_cost_usd": 0.0010751,
+        "total_tokens": 2004,
+        "estimated_cost_usd": 0.0010126,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "icp_classifier_agent",
-        "latency_seconds": 1.3632852999999159,
-        "prompt_tokens": 1077,
-        "completion_tokens": 186,
+        "latency_seconds": 1.401780599999256,
+        "prompt_tokens": 1053,
+        "completion_tokens": 257,
         "thoughts_tokens": null,
-        "total_tokens": 1263,
-        "estimated_cost_usd": 0.0007881,
+        "total_tokens": 1310,
+        "estimated_cost_usd": 0.0009584,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "synthesis_agent",
-        "latency_seconds": 2.2160964000013337,
-        "prompt_tokens": 1548,
-        "completion_tokens": 551,
+        "latency_seconds": 1.9595334000005096,
+        "prompt_tokens": 1592,
+        "completion_tokens": 544,
         "thoughts_tokens": null,
-        "total_tokens": 2099,
-        "estimated_cost_usd": 0.0018419,
+        "total_tokens": 2136,
+        "estimated_cost_usd": 0.0018376,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 3.247246900000391,
-        "prompt_tokens": 2344,
-        "completion_tokens": 1097,
+        "latency_seconds": 3.2033957000003284,
+        "prompt_tokens": 2426,
+        "completion_tokens": 1087,
         "thoughts_tokens": null,
-        "total_tokens": 3441,
-        "estimated_cost_usd": 0.0034457,
+        "total_tokens": 3513,
+        "estimated_cost_usd": 0.0034453,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       }
@@ -174,55 +179,55 @@
     "per_agent_breakdown": [
       {
         "agent_name": "ResearchAgent",
-        "latency_seconds": 1.3686784000001353,
+        "latency_seconds": 1.6980132999997295,
         "prompt_tokens": 1817,
-        "completion_tokens": 212,
+        "completion_tokens": 187,
         "thoughts_tokens": null,
-        "total_tokens": 2029,
-        "estimated_cost_usd": 0.0010751,
+        "total_tokens": 2004,
+        "estimated_cost_usd": 0.0010126,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "icp_classifier_agent",
-        "latency_seconds": 1.3632852999999159,
-        "prompt_tokens": 1077,
-        "completion_tokens": 186,
+        "latency_seconds": 1.401780599999256,
+        "prompt_tokens": 1053,
+        "completion_tokens": 257,
         "thoughts_tokens": null,
-        "total_tokens": 1263,
-        "estimated_cost_usd": 0.0007881,
+        "total_tokens": 1310,
+        "estimated_cost_usd": 0.0009584,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "synthesis_agent",
-        "latency_seconds": 2.2160964000013337,
-        "prompt_tokens": 1548,
-        "completion_tokens": 551,
+        "latency_seconds": 1.9595334000005096,
+        "prompt_tokens": 1592,
+        "completion_tokens": 544,
         "thoughts_tokens": null,
-        "total_tokens": 2099,
-        "estimated_cost_usd": 0.0018419,
+        "total_tokens": 2136,
+        "estimated_cost_usd": 0.0018376,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 3.247246900000391,
-        "prompt_tokens": 2344,
-        "completion_tokens": 1097,
+        "latency_seconds": 3.2033957000003284,
+        "prompt_tokens": 2426,
+        "completion_tokens": 1087,
         "thoughts_tokens": null,
-        "total_tokens": 3441,
-        "estimated_cost_usd": 0.0034457,
+        "total_tokens": 3513,
+        "estimated_cost_usd": 0.0034453,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       }
     ],
-    "total_latency_seconds": 8.1953,
-    "total_prompt_tokens": 6786,
-    "total_completion_tokens": 2046,
+    "total_latency_seconds": 8.2627,
+    "total_prompt_tokens": 6888,
+    "total_completion_tokens": 2075,
     "total_thoughts_tokens": 0,
-    "total_tokens": 8832,
-    "total_estimated_cost_usd": 0.0071508,
+    "total_tokens": 8963,
+    "total_estimated_cost_usd": 0.0072539,
     "call_count": 4
   }
 }

@@ -1,50 +1,53 @@
 {
   "_metadata": {
-    "generated_at": "2026-12-02T09:39:02.420005+00:00",
+    "generated_at": "2026-12-02T09:59:23.797856+00:00",
     "model": "gemini-3.5-flash-lite",
     "modelVersion": "gemini-3.5-flash-lite",
-    "git_commit": "1dd3b17dc8e229f5b751c32aec8142f943326ab4",
-    "faithfulness_score": 1.0,
+    "git_commit": "2215d5158db57c810c8d137157a2d625742a5749",
+    "faithfulness_score": 0.8462,
     "company_name": "GitHub",
     "url": "https://github.com"
   },
+  "source_context": [
+    "[Web Content from https://github.com]:\nTitle: GitHub \u00b7 Change is constant. GitHub keeps you ahead. \u00b7 GitHub \u00b7 GitHub\nDescription: Join the world&#39;s most widely adopted, AI-powered developer platform where millions of developers, businesses, and the largest open source community build software that advances humanity.\nGitHub \u00b7 Change is constant. GitHub keeps you ahead. \u00b7 GitHub \u00b7 GitHub\nSkip to content\nNavigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Team Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers \u2014 talks, workshops, and what\u2019s next for GitHub. Pricing Search / Sign in Sign up\nYou signed in with another tab or window. Reload to refresh your session.\nYou signed out in another tab or window. Reload to refresh your session.\nYou switched accounts on another tab or window. Reload to refresh your session.\nDismiss alert\n{{ message }}\nGitHub Universe \u201826 Recap Software still starts with you Enter your email Sign up for GitHub Download GitHub Copilot app Product walkthrough Copilot reviews proposed code changes. GitHub activity repo forked from UmanShahzad FriendsOfFlarum/geoip \u00b7 Dec 2, 2026 225M+ 225M+ developers building on GitHub push from rosterwork rosterwork/pages \u00b7 Dec 1, 2026 pull request from xiaocaiisxiaocai xiaocaiisxiaocai/yf_system \u00b7 Dec 2, 2026 branch merged from abz1014 abz1014/Qtec-EMS \u00b7 Dec 2, 2026 repo starred by MDGarcia1985 AtsushiSakai/PythonRobotics \u00b7 Dec 2, 2026 230+ 230+ repositories created every minute push from harley-d3v safetravelph-developer/DRIVERS-Road-Safety-ReactJS \u00b7 Dec 1, 2026 pull request from qar qar/noty-mac \u00b7 Dec 2, 2026 branch merged from FRIKKern FRIKKern/barkbot \u00b7 Dec 2, 2026 repo starred by pnms1333 dlatnqls0815-spec/my-car-routine \u00b7 Dec 2, 2026 43M+ 43M+ pull requests merged each month push from Xblockcheck Xblockcheck/images \u00b7 Dec 1, 2026 pull request from trunk-io[bot] merge-demo/mergequeue-bazel \u00b7 Dec 2, 2026 branch merged from dependabot[bot] slashsuite/pixelslash \u00b7 Dec 2, 2026 Let Copilot handle the models Copilot Fusion selects or combines models to balance quality, speed, and cost for the task. Get started for free Learn more GitHub Platform GitHub Repository hosting, code review, and collaboration Learn more See plans and pricing Copilot AI coding agent for tasks, projects, and automated work Learn more See plans and pricing More ways to use GitHub Actions CI/CD and automation Explore Actions Code Quality Quality analysis, fixes, and enforcement Explore Code Quality Code Security Vulnerability detection and response Explore Code Security Secret Protection Secret scanning and leak prevention Explore Secret Protection Codespaces Cloud development environments Explore Codespaces Whatever you're building, you can build it on GitHub Start Enterprise free trial What our customers say Previous testimonial Next testimonial \u201c GitHub is one of the de facto tools that engineers want to use, and because of that, we don't have long, expensive onboarding periods or productivity gaps. Rob Witoff CTO, Coinbase \u201c With the time savings Copilot unlocks, our developers are empowered to spend more time on the tasks they enjoy the most \u2014 creative-problem solving, innovative projects and experimentation. Dionysios Satikidis Head of AI Accelerator, Mercedes-Benz \u201c GitHub has been critical to evolving our software development lifecycle. We now average about 4,000 commits daily, a speed that just wouldn\u2019t have been possible otherwise. Jermaine Davis Distinguished Engineer, Home Depot \u201c GitHub helps us build better solutions, faster. And in the end, it\u2019s our clients who benefit. Dan Schocke Application architect, Accenture \u201c With GitHub Copilot, our developers stay in the flow state and keep momentum instead of clawing through code libraries or documentation. Jonathan Burket Engineering Director, Duolingo 800M 800M public and open source repositories 90% 90% of the Fortune 100 uses GitHub Companies using GitHub Customer stories Figma streamlines development and strengthens security Read customer story Mercedes-Benz standardizes source code and automates onboarding Read customer story Mercado Libre cuts coding time by 50%with GitHub Copilot Read customer story Featured repositories facebookresearch / faiss facebookresearch / faiss A library for efficient similarity search and clustering of dense vectors. 104 new stars this week sveltejs / svelte sveltejs / svelte web development for the rest of us 576 new stars this week PostHog / posthog PostHog / posthog :hedgehog: PostHog is the leading platform for building self-driving products. Our developer tools \u2013 AI observability, analytics, session replay, flags, experiments, error tracking, logs, and more \u2013 capture all the context agents need to diagnose problems, uncover opportunities, and ship fixes. Steer it all from Slack, web, desktop, or the MCP. 219 new stars this week openai / whisper openai / whisper Robust Speech Recognition via Large-Scale Weak Supervision 676 new stars this week skypilot-org / skypilot skypilot-org / skypilot The AI Compute Platform for frontier teams. SkyPilot turns fragmented AI compute into one AI supercomputer, so frontier AI teams build custom intelligence faster. 34 new stars this week windmill-labs / windmill windmill-labs / windmill Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Airflow, Prefect and Temporal). Business teams build with AI, engineers control what ships. Open-source alternative to Lovable, Retool and n8n. 85 new stars this week saadeghi / daisyui saadeghi / daisyui \ud83c\udf3c \ud83c\udf3c \ud83c\udf3c \ud83c\udf3c \ud83c\udf3c The most popular, free and open-source Tailwind CSS component library 116 new stars this week cli / cli cli / cli GitHub\u2019s official command line tool 228 new stars this week rust-unofficial / awesome-rust rust-unofficial / awesome-rust A curated list of Rust code and resources. 218 new stars this week Devolutions / UniGetUI Devolutions / UniGetUI UniGetUI: The Graphical Interface for your package managers. Could be terribly described as a package manager manager to manage your package managers 161 new stars this week kubescape / kubescape kubescape / kubescape Kubescape is an open-source Kubernetes security platform for your IDE, CI/CD pipelines, and clusters. It includes risk analysis, security, compliance, and misconfiguration scanning, saving Kubernetes users and administrators precious time, effort, and resources. 44 new stars this week docker / compose docker / compose Define and run multi-container applications with Docker 475 new stars this week Built with GitHub Join the world's\nlargest developer community Every project adds something new to the community. Explore what developers are building across GitHub, then create an account and contribute your own. Enter your emai",
+    "[Internal Knowledge Base]:\n# B2B Enterprise SaaS Sales Playbook > **Note:** This is a fictional sample playbook created for demonstration and RAG grounding purposes. It does not represent a live commercial product's compliance certifications, security guarantees, or production sales collateral. ## 1. Ideal Customer Profile (ICP) Criteria - **Target Company Stage**: Series B to Series D high-growth B2B SaaS organizations. - **Company Size**: 100 - 1,000 employees; Annual Recurring Revenue (ARR) between $10M - $100M. - **Geographic Focus**: North America and EMEA. - **Key Industries**: Enterprise Software, DevOps tooling, FinTech, Data Infrastructure. - **Technology Stack Signals**: Modern data stack (Snowflake, Databricks, BigQuery), Salesforce/HubSpot CRM, Kubernetes, AWS/GCP cloud environments. --- ## 2. Target Personas & Buying Committee - **Economic Buyer**: VP of Revenue Operations / Chief Revenue Officer (CRO). - *Core Goals*: Pipeline predictability, rep ramp speed, eliminating manual administrative research. - **Champion / Primary User**: Director of Sales Enablement or Enterprise Account Executive (AE). - *Core Goals*: Reducing pre-call research time from 45 minutes to 3 minutes, higher conversion rates on first meetings. - **Technical Influencer**: VP of Engineering or Platform Lead. - *Core Goals*: Transparent source citations, reliable audit trails on generated claims, and clean integration with existing GTM workflows. --- ## 3. Value Propositions 1. **Accelerated Time-to-Insight**: Automatically compiles structured account dossiers from company website content and internal playbook guidelines. 2. **Context-Aware Sales Plays**: Dynamically matches prospect pain points with internal playbook battlecards and talk tracks. 3. **Fact-Checked Verification**: Every generated claim is audited against retrieved web sources or internal playbooks and assigned a clear verification label to highlight potential hallucinations. --- ## 4. Objection Handling & Battlecards ### Objection: \"Our reps already use LinkedIn Sales Navigator and manual Google searches.\" - **Response**: \"Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain",
+    "[Internal Knowledge Base]:\n--- ## 4. Objection Handling & Battlecards ### Objection: \"Our reps already use LinkedIn Sales Navigator and manual Google searches.\" - **Response**: \"Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain points directly to your playbook value props. Our tool condenses 45 minutes of manual context gathering into an actionable brief with source citations.\" ### Objection: \"AI tools often hallucinate facts that embarrass reps on calls.\" - **Response**: \"Our pipeline uses an LLM-based claim audit step that cross-references every factual assertion against indexed source documents before scoring overall faithfulness and flagging unsupported claims.\"",
+    "[Internal Knowledge Base]:\n# Target Account Dossier: CloudScale Data Inc.\n\n## Overview\n- **Company Name**: CloudScale Data Inc.\n- **Domain**: `cloudscaledata.io`\n- **Headquarters**: San Francisco, CA\n- **Founded**: 2021\n- **Funding Stage**: Series B ($42M raised, led by Sequoia & Index Ventures)\n- **Headcount**: ~220 employees (35% engineering, 40% sales & customer success)\n- **Industry**: Cloud Infrastructure & Real-Time Analytics\n\n---\n\n## Business & Product Summary\nCloudScale Data provides real-time streaming analytics and automated observability for multi-cloud Kubernetes clusters. Their platform is deployed by mid-market and enterprise engineering teams to diagnose performance regressions and optimize cloud spending across AWS and Azure.\n\n---\n\n## Current Technology Stack\n- **CRM**: Salesforce Enterprise\n- **Sales Engagement**: Outreach.io, ZoomInfo, LinkedIn Sales Navigator\n- **Data & BI**: Snowflake, Fivetran, Looker\n- **Cloud & DevOps**: AWS, Google Cloud, Docker, Kubernetes, Terraform\n\n---\n\n## Recent Key Developments\n- **May 2026**: Announced expansion into EMEA market with new office in London.\n- **July 2026**: Hired new VP of Sales (ex-Datadog) to scale enterprise outbound motion.\n- **August 2026**: Launched an enterprise governance and compliance tier targeting regulated FinTech clients.\n\n---\n\n## Known Pain Points & Opportunities\n- Outbound sales team recently doubled from 12 to 28 SDRs/AEs, leading to inconsistent account research quality.\n- High variance in initial discovery call qualification rates across newer reps.\n- Need for automated, verified account intelligence to support the new enterprise FinTech vertical expansion.",
+    "[Pipeline ICP classification result \u2014 model-generated by this pipeline, not external evidence]\n- fit_label: poor_fit\n- fit_score: 0.1\n- rationale: GitHub is an established, massive global enterprise platform (used by 90% of the Fortune 100, 225M+ developers) far exceeding the playbook's company size and stage requirements (Series B to Series D, 100 - 1,000 employees, $10M - $100M ARR). Additionally, its industry (Developer Platform / Software Development Tools) and technology stack do not align with the target B2B SaaS, DevOps tooling, FinTech, or Data Infrastructure profile defined in the criteria.\n- matched_criteria: None\n- mismatched_criteria: Target Company Stage: Exceeds Series B-D high-growth stage (mature, widely adopted enterprise platform), Company Size: Exceeds 100 - 1,000 employees and $10M - $100M ARR range, Key Industries: Developer Platform / Software Development Tools vs. target Enterprise Software, DevOps tooling, FinTech, Data Infrastructure, Technology Stack: Uses GitHub, Copilot, Actions, Codespaces, Slack, MCP, Airflow, Prefect, Temporal instead of the specified modern data stack, Salesforce/HubSpot CRM, Kubernetes, AWS/GCP"
+  ],
   "brief": {
     "company_name": "GitHub",
-    "industry": "Developer Tools & AI-Powered Software Platform",
+    "industry": "Developer Platform / Software Development Tools",
     "icp_classification": {
-      "fit_score": 0.2,
+      "fit_score": 0.1,
       "fit_label": "poor_fit",
-      "rationale": "GitHub is an established tech giant (used by 90% of the Fortune 100, with 225M+ developers and massive scale) rather than a Series B to Series D startup with 100\u20131,000 employees and $10M\u2013$100M ARR. While they operate in a tech-related industry and use Kubernetes, their immense scale and maturity place them well outside the target ICP criteria defined in the playbook.",
-      "matched_criteria": [
-        "Technology Stack Signal: Kubernetes"
-      ],
+      "rationale": "GitHub is an established, massive global enterprise platform (used by 90% of the Fortune 100, 225M+ developers) far exceeding the playbook's company size and stage requirements (Series B to Series D, 100 - 1,000 employees, $10M - $100M ARR). Additionally, its industry (Developer Platform / Software Development Tools) and technology stack do not align with the target B2B SaaS, DevOps tooling, FinTech, or Data Infrastructure profile defined in the criteria.",
+      "matched_criteria": [],
       "mismatched_criteria": [
-        "Company Size & Scale: Exceeds the 100 - 1,000 employee / $10M - $100M ARR range (massively enterprise / Fortune 100 scale)",
-        "Target Company Stage: Well beyond Series B to Series D high-growth B2B SaaS",
-        "Key Industries: Developer Tools vs. Playbook focus on Enterprise Software, DevOps tooling, FinTech, Data Infrastructure (though DevOps tooling is close, GitHub is a platform giant rather than a mid-stage startup)"
+        "Target Company Stage: Exceeds Series B-D high-growth stage (mature, widely adopted enterprise platform)",
+        "Company Size: Exceeds 100 - 1,000 employees and $10M - $100M ARR range",
+        "Key Industries: Developer Platform / Software Development Tools vs. target Enterprise Software, DevOps tooling, FinTech, Data Infrastructure",
+        "Technology Stack: Uses GitHub, Copilot, Actions, Codespaces, Slack, MCP, Airflow, Prefect, Temporal instead of the specified modern data stack, Salesforce/HubSpot CRM, Kubernetes, AWS/GCP"
       ]
     },
-    "executive_summary": "GitHub is an established tech giant and industry leader in developer tools, supporting over 225 million developers and 90% of the Fortune 100 with code hosting, AI-powered coding agents, and CI/CD automation. Based on our ICP assessment, they are classified as a poor fit due to their massive enterprise scale and maturity far exceeding our mid-stage Series B-D target criteria. However, their platform complexity and developer ecosystem provide clear contextual insights for strategic outreach.",
+    "executive_summary": "GitHub is the world's most widely adopted developer platform, serving over 225 million developers and 90% of the Fortune 100 with massive scale across repositories, pull requests, and advanced CI/CD tooling. While operating far outside our primary ICP scale (Series B-D, 100-1,000 employees), they represent a massive enterprise ecosystem navigating extreme operational complexity and hyper-growth in AI-assisted development. Strategic engagement requires positioning our intelligence synthesis capabilities against their enterprise-scale operational and workflow friction.",
     "key_products_or_services": [
       "GitHub Repository hosting, code review, and collaboration",
-      "Copilot (AI coding agent for tasks, projects, and automated work)",
-      "Actions (CI/CD and automation)",
-      "Code Quality (Quality analysis, fixes, and enforcement)",
+      "GitHub Copilot & Copilot Fusion (AI coding agents and model selection)",
+      "GitHub Actions (CI/CD and automation)",
+      "Code Quality analysis, fixes, and enforcement",
       "Codespaces (Cloud development environments)",
-      "Secure Code (Vulnerability detection and remediation)",
-      "Secret Protection (Secret scanning and leak prevention)",
-      "GitHub Advanced Security",
-      "Copilot for business",
-      "Premium Support"
+      "GitHub Advanced Security (Secret protection and vulnerability detection)",
+      "Copilot for Business & Premium Support"
     ],
     "likely_pain_points": [
-      "Managing massive code repository scaling challenges across hundreds of millions of public and open-source repositories.",
-      "Ensuring robust security vulnerability detection and secret leak prevention at massive global enterprise scale.",
-      "Maintaining consistent code quality enforcement and automated CI/CD pipeline efficiency across diverse developer workflows."
+      "Managing extreme operational scale and workflow silos across 225M+ developers and hundreds of millions of repositories.",
+      "Orchestrating complex internal go-to-market and technical enablement motions when selling sophisticated AI offerings like Copilot and Advanced Security to enterprise buyers.",
+      "Eliminating manual administrative research and context fragmentation for large sales, engineering, and support teams trying to synthesize cross-app intelligence."
     ],
     "suggested_talk_tracks": [
-      "When engaging large engineering organizations, leverage our 'Accelerated Time-to-Insight' value proposition to demonstrate how automated account dossiers can condense manual research and streamline complex technical prospecting.",
-      "Utilize our 'Context-Aware Sales Plays' value prop to map enterprise prospect pain points directly to internal playbook battlecards, ensuring messaging aligns with high-velocity software platforms."
+      "At your scale of 225M+ developers and massive enterprise adoption, reps often lose valuable pre-call research time navigating complex context across tools. Our platform automatically compiles structured account dossiers in minutes, accelerating time-to-insight for your GTM teams.",
+      "As you scale advanced AI offerings like Copilot Fusion and GitHub Advanced Security into the Fortune 100, aligning prospect pain points with dynamic internal playbooks becomes critical for driving higher conversion rates on first meetings."
     ],
     "objection_handling_notes": [
       "Objection: 'Our reps already use LinkedIn Sales Navigator and manual Google searches.' -> Response: 'Sales Navigator is great for finding individual names, but it doesn't synthesize homepage intelligence or map prospect pain points directly to your playbook value props. Our tool condenses 45 minutes of manual context gathering into an actionable brief with source citations.'",
@@ -56,174 +59,157 @@
   },
   "fact_checks": [
     {
-      "claim": "GitHub is an established tech giant and industry leader in developer tools, supporting over 225 million developers and 90% of the Fortune 100 with code hosting, AI-powered coding agents, and CI/CD automation.",
+      "claim": "GitHub is the world's most widely adopted developer platform, serving over 225 million developers and 90% of the Fortune 100 with massive scale across repositories, pull requests, and advanced CI/CD tooling.",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'Join the world's most widely adopted, AI-powered developer platform where millions of developers, businesses... 225M+ developers building on GitHub', '90% of the Fortune 100 uses GitHub', and lists features including 'Repository hosting, code review, and collaboration', 'Copilot AI coding agent for tasks, projects, and automated work', and 'Actions CI/CD and automation'.",
+      "supporting_evidence": "Description: Join the world's most widely adopted, AI-powered developer platform... 225M+ 225M+ developers building on GitHub... 90% of the Fortune 100 uses GitHub... GitHub Actions CI/CD and automation",
       "confidence": 1.0
     },
     {
-      "claim": "Based on our ICP assessment, they are classified as a poor fit due to their massive enterprise scale and maturity far exceeding our mid-stage Series B-D target criteria.",
-      "status": "directly_supported",
-      "supported": true,
-      "supporting_evidence": "Pipeline classification result states: 'fit_label: poor_fit', 'rationale: GitHub is an established tech giant... rather than a Series B to Series D startup with 100\u20131,000 employees and $10M\u2013$100M ARR... their immense scale and maturity place them well outside the target ICP criteria defined in the playbook.'",
-      "confidence": 1.0
-    },
-    {
-      "claim": "However, their platform complexity and developer ecosystem provide clear contextual insights for strategic outreach.",
+      "claim": "While operating far outside our primary ICP scale (Series B-D, 100-1,000 employees), they represent a massive enterprise ecosystem navigating extreme operational complexity and hyper-growth in AI-assisted development.",
       "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Derived from the combination of GitHub's extensive platform feature data (Actions, Codespaces, Security features) and the pipeline evaluation acknowledging their massive scale and developer footprint.",
+      "supporting_evidence": "Pipeline ICP classification result: 'fit_label: poor_fit ... GitHub is an established, massive global enterprise platform (used by 90% of the Fortune 100, 225M+ developers) far exceeding the playbook's company size and stage requirements (Series B to Series D, 100 - 1,000 employees, $10M - $100M ARR)' combined with web evidence of AI-powered features like Copilot AI coding agent and Copilot Fusion.",
+      "confidence": 0.95
+    },
+    {
+      "claim": "Strategic engagement requires positioning our intelligence synthesis capabilities against their enterprise-scale operational and workflow friction.",
+      "status": "reasonable_inference",
+      "supported": true,
+      "supporting_evidence": "Derived from the playbook's Value Propositions ('Accelerated Time-to-Insight', 'Context-Aware Sales Plays') applied to the enterprise scale of GitHub noted in the pipeline classification result and web content.",
       "confidence": 0.85
     },
     {
       "claim": "GitHub offers or provides: GitHub Repository hosting, code review, and collaboration",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'GitHub Platform GitHub Repository hosting, code review, and collaboration'",
+      "supporting_evidence": "Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Copilot (AI coding agent for tasks, projects, and automated work)",
+      "claim": "GitHub offers or provides: GitHub Copilot & Copilot Fusion (AI coding agents and model selection)",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'Copilot AI coding agent for tasks, projects, and automated work'",
+      "supporting_evidence": "Copilot AI coding agent for tasks, projects, and automated work... Let Copilot handle the models Copilot Fusion selects or combines models to balance quality, speed, and cost for the task.",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Actions (CI/CD and automation)",
+      "claim": "GitHub offers or provides: GitHub Actions (CI/CD and automation)",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'Actions CI/CD and automation'",
+      "supporting_evidence": "Actions CI/CD and automation",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Code Quality (Quality analysis, fixes, and enforcement)",
+      "claim": "GitHub offers or provides: Code Quality analysis, fixes, and enforcement",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'Code Quality Quality analysis, fixes, and enforcement'",
+      "supporting_evidence": "Code Quality Quality analysis, fixes, and enforcement",
       "confidence": 1.0
     },
     {
       "claim": "GitHub offers or provides: Codespaces (Cloud development environments)",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'Codespaces Cloud development environments'",
+      "supporting_evidence": "Codespaces Cloud development environments",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Secure Code (Vulnerability detection and remediation)",
+      "claim": "GitHub offers or provides: GitHub Advanced Security (Secret protection and vulnerability detection)",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'Secure Code Security Vulnerability detection and remediation'",
+      "supporting_evidence": "GitHub Advanced Security Enterprise-grade code security... Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: Secret Protection (Secret scanning and leak prevention)",
+      "claim": "GitHub offers or provides: Copilot for Business & Premium Support",
       "status": "directly_supported",
       "supported": true,
-      "supporting_evidence": "Source text states: 'Secret Protection Secret scanning and leak prevention'",
+      "supporting_evidence": "Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support",
       "confidence": 1.0
     },
     {
-      "claim": "GitHub offers or provides: GitHub Advanced Security",
-      "status": "directly_supported",
-      "supported": true,
-      "supporting_evidence": "Add-ons GitHub Advanced Security Enterprise-grade code security",
-      "confidence": 1.0
-    },
-    {
-      "claim": "GitHub offers or provides: Copilot for business",
-      "status": "directly_supported",
-      "supported": true,
-      "supporting_evidence": "Add-ons [...] Copilot for business Enterprise-grade AI features",
-      "confidence": 1.0
-    },
-    {
-      "claim": "GitHub offers or provides: Premium Support",
-      "status": "directly_supported",
-      "supported": true,
-      "supporting_evidence": "Add-ons [...] Premium Support Enterprise-grade 24/7 support",
-      "confidence": 1.0
-    },
-    {
-      "claim": "Pain point or challenge: Managing massive code repository scaling challenges across hundreds of millions of public and open-source repositories.",
+      "claim": "Pain point or challenge: Managing extreme operational scale and workflow silos across 225M+ developers and hundreds of millions of repositories.",
       "status": "reasonable_inference",
       "supported": true,
-      "supporting_evidence": "Source text states: '800M 800M public and open source repositories', '225M+ 225M+ developers building on GitHub', and '230+ repositories created every minute', from which managing massive code repository scale naturally follows.",
+      "supporting_evidence": "The source text explicitly states '225M+ developers building on GitHub' and '800M public and open source repositories', supporting the metrics of scale. The framing as an operational 'pain point or challenge' regarding workflow silos is an unverified analytical assumption.",
       "confidence": 0.85
     },
     {
-      "claim": "Pain point or challenge: Ensuring robust security vulnerability detection and secret leak prevention at massive global enterprise scale.",
-      "status": "reasonable_inference",
-      "supported": true,
-      "supporting_evidence": "Source text lists features like 'Secure Code Security Vulnerability detection and remediation', 'Secret Protection Secret scanning and leak prevention', and 'GitHub Advanced Security Enterprise-grade code security', making security vulnerability detection and secret leak prevention key functional areas/challenges addressed by the platform.",
-      "confidence": 0.9
+      "claim": "Pain point or challenge: Orchestrating complex internal go-to-market and technical enablement motions when selling sophisticated AI offerings like Copilot and Advanced Security to enterprise buyers.",
+      "status": "unsupported",
+      "supported": false,
+      "supporting_evidence": "The source text mentions products like 'Copilot' and 'GitHub Advanced Security', but contains no information indicating that orchestrating internal GTM motions or technical enablement is a specific pain point or challenge for GitHub.",
+      "confidence": 0.95
     },
     {
-      "claim": "Pain point or challenge: Maintaining consistent code quality enforcement and automated CI/CD pipeline efficiency across diverse developer workflows.",
-      "status": "reasonable_inference",
-      "supported": true,
-      "supporting_evidence": "Source text mentions 'Actions CI/CD and automation' and 'Code Quality Quality analysis, fixes, and enforcement', indicating that maintaining code quality enforcement and CI/CD efficiency are core platform capabilities and operational considerations.",
-      "confidence": 0.9
+      "claim": "Pain point or challenge: Eliminating manual administrative research and context fragmentation for large sales, engineering, and support teams trying to synthesize cross-app intelligence.",
+      "status": "unsupported",
+      "supported": false,
+      "supporting_evidence": "Concepts like eliminating manual administrative research and cross-app intelligence come entirely from the internal sales playbook objection-handling section regarding sales tools, not from GitHub's source text or stated challenges.",
+      "confidence": 0.95
     }
   ],
-  "overall_faithfulness_score": 1.0,
-  "flagged_claims": [],
+  "overall_faithfulness_score": 0.8462,
+  "flagged_claims": [
+    "Pain point or challenge: Orchestrating complex internal go-to-market and technical enablement motions when selling sophisticated AI offerings like Copilot and Advanced Security to enterprise buyers.",
+    "Pain point or challenge: Eliminating manual administrative research and context fragmentation for large sales, engineering, and support teams trying to synthesize cross-app intelligence."
+  ],
+  "skipped_batches": 0,
   "metrics": {
     "agent_calls": [
       {
         "agent_name": "ResearchAgent",
-        "latency_seconds": 1.7043659000009939,
-        "prompt_tokens": 3035,
+        "latency_seconds": 1.4549447999997938,
+        "prompt_tokens": 3030,
         "completion_tokens": 306,
         "thoughts_tokens": null,
-        "total_tokens": 3341,
-        "estimated_cost_usd": 0.0016755,
+        "total_tokens": 3336,
+        "estimated_cost_usd": 0.001674,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "icp_classifier_agent",
-        "latency_seconds": 1.7714608000005683,
-        "prompt_tokens": 1167,
-        "completion_tokens": 287,
+        "latency_seconds": 1.9276733999995486,
+        "prompt_tokens": 1162,
+        "completion_tokens": 313,
         "thoughts_tokens": null,
-        "total_tokens": 1454,
-        "estimated_cost_usd": 0.0010676,
+        "total_tokens": 1475,
+        "estimated_cost_usd": 0.0011311,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "synthesis_agent",
-        "latency_seconds": 2.478525200000149,
-        "prompt_tokens": 1731,
-        "completion_tokens": 590,
+        "latency_seconds": 2.460223500000211,
+        "prompt_tokens": 1755,
+        "completion_tokens": 630,
         "thoughts_tokens": null,
-        "total_tokens": 2321,
-        "estimated_cost_usd": 0.0019943,
+        "total_tokens": 2385,
+        "estimated_cost_usd": 0.0021015,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 2.1871708999988186,
-        "prompt_tokens": 3538,
-        "completion_tokens": 582,
+        "latency_seconds": 2.0336014999993495,
+        "prompt_tokens": 3557,
+        "completion_tokens": 381,
         "thoughts_tokens": null,
-        "total_tokens": 4120,
-        "estimated_cost_usd": 0.0025164,
+        "total_tokens": 3938,
+        "estimated_cost_usd": 0.0020196,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 3.606047100000069,
-        "prompt_tokens": 3664,
-        "completion_tokens": 984,
+        "latency_seconds": 3.241855399999622,
+        "prompt_tokens": 3700,
+        "completion_tokens": 1022,
         "thoughts_tokens": null,
-        "total_tokens": 4648,
-        "estimated_cost_usd": 0.0035592,
+        "total_tokens": 4722,
+        "estimated_cost_usd": 0.003665,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       }
@@ -231,66 +217,66 @@
     "per_agent_breakdown": [
       {
         "agent_name": "ResearchAgent",
-        "latency_seconds": 1.7043659000009939,
-        "prompt_tokens": 3035,
+        "latency_seconds": 1.4549447999997938,
+        "prompt_tokens": 3030,
         "completion_tokens": 306,
         "thoughts_tokens": null,
-        "total_tokens": 3341,
-        "estimated_cost_usd": 0.0016755,
+        "total_tokens": 3336,
+        "estimated_cost_usd": 0.001674,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "icp_classifier_agent",
-        "latency_seconds": 1.7714608000005683,
-        "prompt_tokens": 1167,
-        "completion_tokens": 287,
+        "latency_seconds": 1.9276733999995486,
+        "prompt_tokens": 1162,
+        "completion_tokens": 313,
         "thoughts_tokens": null,
-        "total_tokens": 1454,
-        "estimated_cost_usd": 0.0010676,
+        "total_tokens": 1475,
+        "estimated_cost_usd": 0.0011311,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "synthesis_agent",
-        "latency_seconds": 2.478525200000149,
-        "prompt_tokens": 1731,
-        "completion_tokens": 590,
+        "latency_seconds": 2.460223500000211,
+        "prompt_tokens": 1755,
+        "completion_tokens": 630,
         "thoughts_tokens": null,
-        "total_tokens": 2321,
-        "estimated_cost_usd": 0.0019943,
+        "total_tokens": 2385,
+        "estimated_cost_usd": 0.0021015,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 2.1871708999988186,
-        "prompt_tokens": 3538,
-        "completion_tokens": 582,
+        "latency_seconds": 2.0336014999993495,
+        "prompt_tokens": 3557,
+        "completion_tokens": 381,
         "thoughts_tokens": null,
-        "total_tokens": 4120,
-        "estimated_cost_usd": 0.0025164,
+        "total_tokens": 3938,
+        "estimated_cost_usd": 0.0020196,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       },
       {
         "agent_name": "fact_check_agent",
-        "latency_seconds": 3.606047100000069,
-        "prompt_tokens": 3664,
-        "completion_tokens": 984,
+        "latency_seconds": 3.241855399999622,
+        "prompt_tokens": 3700,
+        "completion_tokens": 1022,
         "thoughts_tokens": null,
-        "total_tokens": 4648,
-        "estimated_cost_usd": 0.0035592,
+        "total_tokens": 4722,
+        "estimated_cost_usd": 0.003665,
         "model": "gemini-3.5-flash-lite",
         "model_version": "gemini-3.5-flash-lite"
       }
     ],
-    "total_latency_seconds": 11.7476,
-    "total_prompt_tokens": 13135,
-    "total_completion_tokens": 2749,
+    "total_latency_seconds": 11.1183,
+    "total_prompt_tokens": 13204,
+    "total_completion_tokens": 2652,
     "total_thoughts_tokens": 0,
-    "total_tokens": 15884,
-    "total_estimated_cost_usd": 0.010813,
+    "total_tokens": 15856,
+    "total_estimated_cost_usd": 0.0105912,
     "call_count": 5
   }
 }

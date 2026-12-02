@@ -293,8 +293,19 @@ export default function Home() {
       ? briefResult.flagged_claims
       : [];
 
-  const directlyCount = currentFactChecks.filter((f) => f.status === "directly_supported").length;
-  const inferenceCount = currentFactChecks.filter((f) => f.status === "reasonable_inference").length;
+  const currentSkippedBatches: number =
+    activeTab === "outreach" && outreachResult
+      ? outreachResult.skipped_batches ?? 0
+      : briefResult
+      ? briefResult.skipped_batches ?? 0
+      : 0;
+
+  const isSkippedClaim = (fc: FactCheckResult) =>
+    fc.supporting_evidence === "Automated verification skipped due to LLM error.";
+
+  const auditedFactChecks = currentFactChecks.filter((fc) => !isSkippedClaim(fc));
+  const directlyCount = auditedFactChecks.filter((f) => f.status === "directly_supported").length;
+  const inferenceCount = auditedFactChecks.filter((f) => f.status === "reasonable_inference").length;
   const flaggedCount = currentFlaggedClaims.length;
 
   // Pre-warm ping on page load to wake Render backend and monitor readiness
@@ -504,7 +515,14 @@ export default function Home() {
     );
   };
 
-  const StatusBadge = ({ status }: { status: FactCheckResult["status"] }) => {
+  const StatusBadge = ({ status, skipped }: { status: FactCheckResult["status"]; skipped?: boolean }) => {
+    if (skipped) {
+      return (
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-amber-950/50 text-amber-400 border border-amber-800/50">
+          <AlertTriangle className="w-3 h-3" /> Skipped
+        </span>
+      );
+    }
     switch (status) {
       case "directly_supported":
         return (
@@ -558,10 +576,18 @@ export default function Home() {
 
             {/* Live Faithfulness Metric */}
             {(briefResult || outreachResult) && (
-              <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-fn-proof-subtle border border-amber-800/30">
-                <ShieldCheck className="w-3.5 h-3.5 text-fn-proof" />
+              <div className={`flex items-center gap-2 px-3 py-1 rounded-md border ${
+                currentSkippedBatches > 0
+                  ? "bg-amber-950/50 border-amber-700/50"
+                  : "bg-fn-proof-subtle border-amber-800/30"
+              }`}>
+                {currentSkippedBatches > 0 ? (
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                ) : (
+                  <ShieldCheck className="w-3.5 h-3.5 text-fn-proof" />
+                )}
                 <span className="text-xs font-mono font-semibold text-fn-proof">
-                  {Math.round(currentFaithfulness * 100)}% Grounded
+                  {Math.round(currentFaithfulness * 100)}% Grounded{currentSkippedBatches > 0 ? " (Partial)" : ""}
                 </span>
               </div>
             )}
@@ -849,7 +875,9 @@ export default function Home() {
                       {Math.round(currentFaithfulness * 100)}
                       <span className="text-2xl text-fn-proof-muted">%</span>
                     </div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-fn-text-tertiary mt-1">Faithfulness</div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-fn-text-tertiary mt-1">
+                      {currentSkippedBatches > 0 ? "Faithfulness (Partial)" : "Faithfulness"}
+                    </div>
                   </div>
                   <div className="flex-1 text-xs text-fn-text-secondary font-display">
                     <span className="text-fn-verified font-semibold">{directlyCount}</span> directly quoted ·{" "}
@@ -859,7 +887,14 @@ export default function Home() {
                     ) : (
                       <span className="text-fn-text-tertiary">{flaggedCount} flagged</span>
                     )}
-                    <span className="block mt-1 text-fn-text-tertiary">{currentFactChecks.length} claims audited against source context</span>
+                    <span className="block mt-1 text-fn-text-tertiary">
+                      {auditedFactChecks.length} of {currentFactChecks.length} claims audited against source context
+                    </span>
+                    {currentSkippedBatches > 0 && (
+                      <span className="block mt-1 text-amber-400 font-mono text-[11px]">
+                        Partial score: {currentSkippedBatches} audit {currentSkippedBatches === 1 ? "batch" : "batches"} failed and skipped.
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -1002,7 +1037,7 @@ export default function Home() {
                   <div className="p-6 rounded-xl bg-fn-surface border border-fn-proof/30 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2 text-fn-proof font-mono text-xs font-semibold uppercase tracking-wider mb-1">
-                        <CheckCircle2 className="w-4 h-4" /> Research Complete · {Math.round(briefResult.overall_faithfulness_score * 100)}% Grounded
+                        <CheckCircle2 className="w-4 h-4" /> Research Complete · {Math.round(briefResult.overall_faithfulness_score * 100)}% Grounded{(briefResult.skipped_batches ?? 0) > 0 ? " (Partial)" : ""}
                       </div>
                       <h4 className="font-display font-bold text-base text-fn-text-primary">
                         Generate Outreach for {briefResult.brief.company_name}
@@ -1259,6 +1294,18 @@ export default function Home() {
                   </div>
                 </div>
 
+                {/* Skipped Audit Batch Alert */}
+                {currentSkippedBatches > 0 && (
+                  <div className="mt-4 p-3 rounded-lg bg-amber-950/30 border border-amber-800/40 text-xs">
+                    <div className="font-mono font-semibold flex items-center gap-1.5 text-amber-400 text-[11px]">
+                      <AlertTriangle className="w-3 h-3" /> Partial Audit ({currentSkippedBatches} {currentSkippedBatches === 1 ? "batch" : "batches"} skipped)
+                    </div>
+                    <p className="mt-1 text-[11px] text-amber-200/80 font-display">
+                      Automated verification failed on {currentSkippedBatches} {currentSkippedBatches === 1 ? "batch" : "batches"}. Faithfulness reflects only completed claims.
+                    </p>
+                  </div>
+                )}
+
                 {/* Flagged Alert */}
                 {currentFlaggedClaims.length > 0 && (
                   <div className="mt-4 p-3 rounded-lg bg-rose-950/30 border border-rose-800/40 text-xs">
@@ -1295,7 +1342,7 @@ export default function Home() {
                         >
                           <div className="flex items-center justify-between gap-2 mb-1">
                             <span className="font-mono text-[10px] text-fn-text-tertiary">#{i + 1}</span>
-                            <StatusBadge status={fc.status} />
+                            <StatusBadge status={fc.status} skipped={isSkippedClaim(fc)} />
                           </div>
                           <p className="text-fn-text-secondary text-xs line-clamp-2 font-display">"{fc.claim}"</p>
                         </button>
@@ -1309,7 +1356,7 @@ export default function Home() {
                   <div className="mt-5 p-4 rounded-lg bg-fn-void border border-fn-border space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[10px] text-fn-text-tertiary uppercase tracking-wider">Source Evidence</span>
-                      <StatusBadge status={selectedClaim.status} />
+                      <StatusBadge status={selectedClaim.status} skipped={isSkippedClaim(selectedClaim)} />
                     </div>
                     <p className="text-fn-text-primary font-display text-xs font-medium leading-snug">
                       "{selectedClaim.claim}"
